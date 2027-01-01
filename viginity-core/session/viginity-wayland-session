@@ -1,0 +1,9 @@
+#!/bin/sh
+# Session management stays in core/session; it supervises viginity-compositor.
+export XDG_CURRENT_DESKTOP=Viginity
+export XDG_SESSION_DESKTOP=Viginity
+export DESKTOP_SESSION=Viginity
+export XDG_SESSION_TYPE=wayland
+export WAYLAND_DISPLAY=viginity-0
+unset DISPLAY XAUTHORITY WAYLAND_SOCKET
+exec /usr/bin/viginity-session "$@"

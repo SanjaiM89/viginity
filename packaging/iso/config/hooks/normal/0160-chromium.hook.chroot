@@ -1,0 +1,32 @@
+#!/bin/sh
+
+set -e
+
+# The chromium package sets Debian's website as the default homepage, ships
+# Debian bookmarks and puts Debian's name in the version string. Point them at
+# Viginity instead.
+if [ -f /etc/chromium/master_preferences ]; then
+    sed -i 's|"homepage": "https://www.debian.org"|"homepage": "https://viginity.lazyconverter.space/"|' \
+        /etc/chromium/master_preferences
+fi
+
+if [ -f /usr/bin/chromium ]; then
+    sed -i 's|export CHROME_VERSION_EXTRA="built on Debian GNU/Linux 13 (trixie)"|export CHROME_VERSION_EXTRA="built on Viginity 0.0.1 (trixie)"|' \
+        /usr/bin/chromium
+fi
+
+if [ -f /usr/share/chromium/initial_bookmarks.html ]; then
+    cat > /usr/share/chromium/initial_bookmarks.html <<'EOF'
+<!DOCTYPE NETSCAPE-Bookmark-file-1>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
+<TITLE>Bookmarks</TITLE>
+<H1>Bookmarks</H1>
+<DL><p>
+    <DT><H3 PERSONAL_TOOLBAR_FOLDER="true">Bookmarks Bar</H3>
+    <DL><p>
+        <DT><A HREF="https://viginity.lazyconverter.space/">Viginity</A>
+        <DT><A HREF="https://github.com/SanjaiM89/viginity">Viginity on GitHub</A>
+    </DL><p>
+</DL><p>
+EOF
+fi

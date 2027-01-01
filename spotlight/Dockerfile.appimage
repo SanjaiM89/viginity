@@ -1,0 +1,59 @@
+FROM ubuntu:22.04
+
+# Install build dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    ninja-build \
+    wget \
+    curl \
+    xz-utils \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install AppImageKit (drop-in replacement for AppImageTool)
+RUN apt-get update && apt-get install -y appimagetool && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy project files
+COPY . /appspotlight
+
+# Set working directory
+WORKDIR /appspotlight
+
+# Build the application
+RUN cargo build --release --manifest-path Cargo.toml
+
+# Create AppImage using appimagetool
+RUN appimagetool \
+    --output=/home/sanjaim/Desktop/spotlight/rsut/rsut.AppImage \
+    /appspotlight/target/release/rsut \
+    --no-stdin \
+    --strip
+
+# Add user to plugs group for AppImage
+RUN adduser --ingroup=plugs \
+    --system \
+    --shell=/bin/bash \
+    sanjaim
+
+# Set permissions
+RUN chmod 755 /home/sanjaim/Desktop/spotlight/rsut/rsut.AppImage
+
+# Set home directory
+ENV HOME=/home/sanjaim
+
+# Set working directory for AppImage
+ENV CARGO_HOME=/home/sanjaim/.cargo
+
+# Create appimage directory
+RUN mkdir -p /home/sanjaim/Desktop/spotlight/rsut/appimage
+
+# Set up symlinks for AppImage
+RUN ln -sfn /home/sanjaim/Desktop/spotlight/rsut/rsut.AppImage /home/sanjaim/Desktop/spotlight/rsut/rsut.AppImage
+
+# Set final permissions
+RUN chmod 755 /home/sanjaim/
+
+# Set environment variables
+ENV PATH="/home/sanjaim/Desktop/spotlight/rsut/appimagetool:/home/sanjaim/Desktop/spotlight/rsut/appimagetool"

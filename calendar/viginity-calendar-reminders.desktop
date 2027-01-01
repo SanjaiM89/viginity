@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar Reminders
+Exec=viginity-calendar-reminders
+TryExec=viginity-calendar-reminders
+NoDisplay=true
+OnlyShowIn=Viginity;

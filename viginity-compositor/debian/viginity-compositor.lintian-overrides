@@ -1,0 +1,5 @@
+# Man pages are not written yet.
+viginity-compositor: no-manual-page
+# dbus-send is shipped by the dbus-bin dependency; the launcher calls it to
+# ask the running compositor to start the screenshot UI.
+viginity-compositor: desktop-command-not-in-package dbus-send [usr/share/applications/viginity-screenshot.desktop]

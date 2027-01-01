@@ -1,0 +1,19 @@
+Source: viginity-system-monitor
+Section: utils
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               viginity-toolkit,
+               libicu-dev,
+               pkg-config
+Standards-Version: 4.7.2
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-system-monitor
+Architecture: any
+Depends: viginity-toolkit,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: ViginityOS System Monitor
+ Monitor CPU and memory usage and inspect running processes.

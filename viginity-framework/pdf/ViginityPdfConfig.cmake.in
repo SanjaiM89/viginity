@@ -1,0 +1,7 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(ViginityToolkit)
+
+include("${CMAKE_CURRENT_LIST_DIR}/ViginityPdfTargets.cmake")
+check_required_components(ViginityPdf)

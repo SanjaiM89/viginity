@@ -1,0 +1,21 @@
+[Unit]
+Description=Viginity dynamic disk swap
+Documentation=man:swapon(8)
+After=local-fs.target swap.target
+Wants=swap.target
+
+[Service]
+Type=simple
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-swapd
+Restart=always
+RestartSec=5
+Nice=19
+IOSchedulingClass=idle
+OOMScoreAdjust=-1000
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,46 @@
+// SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include "installerservice.h"
+
+#include "base/command_line.h"
+#include "base/dbus.h"
+#include "base/event_loop.h"
+#include "base/logging.h"
+
+int main(int argc, char *argv[])
+{
+    viginity::base::CommandLineParser parser;
+    parser.setApplicationDescription("Installs the live system on a disk, for viginity-installer.");
+    parser.addHelpOption();
+    parser.addOption({"squashfs", "The live system image.", "file"});
+    parser.addOption({"medium", "The live medium, with the boot loader packages.", "directory"});
+    parser.addOption({"test-disk", "Offer only this disk, such as a loop device; for tests.", "device"});
+    parser.addOption({"no-nvram", "Leave the firmware's boot entries alone."});
+    parser.process(argc, argv);
+
+    viginity::base::EventLoop loop;
+    static const viginity::base::LogCategory log("viginity.installer");
+
+    InstallerService::Settings settings;
+    if (parser.isSet("squashfs"))
+        settings.paths.squashfs = parser.value("squashfs");
+    if (parser.isSet("medium"))
+        settings.paths.medium = parser.value("medium");
+    settings.testDisks = parser.values("test-disk");
+    settings.paths.nvram = !parser.isSet("no-nvram");
+
+    InstallerService service(std::move(settings));
+
+    viginity::base::dbus::Connection *bus = viginity::base::dbus::Connection::system(&loop);
+    if (!bus || !service.exportTo(bus) || !bus->requestName(installer::kService)) {
+        CF_WARNING(log) << "viginity-installer-service: cannot register on the system bus";
+        return 1;
+    }
+
+    service.onIdle = [&loop] {
+        loop.quit();
+    };
+
+    return loop.run();
+}

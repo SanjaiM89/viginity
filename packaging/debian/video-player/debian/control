@@ -1,0 +1,26 @@
+Source: viginity-video-player
+Section: video
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               viginity-toolkit,
+               libavcodec-dev,
+               libavformat-dev,
+               libavutil-dev,
+               libicu-dev,
+               libmpv-dev (>= 0.35),
+               libpng-dev,
+               libswscale-dev,
+               pkg-config
+Standards-Version: 4.7.2
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-video-player
+Architecture: any
+Depends: viginity-toolkit,
+         libmpv2,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: ViginityOS Video Player
+ Play local video files and control playback, volume and subtitles.

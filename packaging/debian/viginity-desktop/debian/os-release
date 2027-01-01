@@ -1,0 +1,9 @@
+PRETTY_NAME="Viginity @DISPLAY_VERSION@"
+NAME="Viginity"
+VERSION_ID="@VERSION@"
+VERSION="@DISPLAY_VERSION@"
+VERSION_CODENAME=trixie
+ID=viginity
+ID_LIKE=debian
+HOME_URL="https://viginity.lazyconverter.space/"
+BUG_REPORT_URL="https://github.com/SanjaiM89/viginity"

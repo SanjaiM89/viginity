@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.viginity.Locales
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-locales
+User=root
+SystemdService=viginity-locales.service

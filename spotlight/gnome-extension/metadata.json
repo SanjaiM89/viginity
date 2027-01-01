@@ -1,0 +1,8 @@
+{
+  "uuid": "viginity-spotlight@viginity.io",
+  "name": "Viginity Spotlight",
+  "description": "Open Viginity Spotlight with the Super key",
+  "version": 1,
+  "shell-version": ["45", "46", "47"],
+  "url": "https://viginity.io"
+}

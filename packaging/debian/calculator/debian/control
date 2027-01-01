@@ -1,0 +1,17 @@
+Source: viginity-calculator
+Section: utils
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               viginity-toolkit
+Standards-Version: 4.7.2
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-calculator
+Architecture: any
+Depends: viginity-toolkit,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: ViginityOS Calculator
+ Perform arithmetic calculations and review past results.

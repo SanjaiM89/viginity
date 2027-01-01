@@ -1,0 +1,106 @@
+viginity-compositor (1.0~git20261113105758.7791d55-1+sanjaim1) trixie; urgency=medium
+
+  * Read a wallpaper that carries content credentials. A PNG may carry a C2PA
+    content credentials chunk (caBX), a manifest that says who made the picture
+    and what was done to it. The decoder refused such a file, so setting one
+    as the wallpaper did nothing and the old picture stayed up. The chunk is
+    now dropped and the picture read from a copy of it: the image is
+    untouched, only the manifest is lost.
+
+    The lock screen read the wallpaper on its own and refused it the same
+    way, so the lock screen showed no picture at all. Both read it through
+    the same reader now.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Fri, 13 Nov 2026 10:57:58 +0530
+
+viginity-compositor (1.0~git20261112153000.047f133-1+sanjaim1) trixie; urgency=medium
+
+  * Let a split screen reach the bottom of the screen. A window tiled to a
+    side fills the workspace as a maximized one does, and the dock hides
+    itself for both, but the work area only gave the dock's strip up to a
+    maximized window: the tiles stopped above the dock and left a band of
+    wallpaper at the bottom of the screen.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Thu, 12 Nov 2026 15:30:00 +0530
+
+viginity-compositor (1.0~git20261112120215.c816256-1+sanjaim1) trixie; urgency=medium
+
+  * Merge the upstream changes made since the common base of 4 November 2026:
+    windows now keep to the work area whatever their minimum size, a window
+    mapped maximized picks its own size on restore, the fullscreen toggle
+    leaves a fixed-size window alone, and the top bar comes back to the
+    pointer only over the fullscreen windows that declare their bars.
+  * Blur the subsurfaces a window puts above and below its own surface, keep
+    the blur and its outline in the window snapshots, and redraw only the
+    part of a kept blur its changed backdrop reaches, so the switcher
+    previews carry the same look as the desktop.
+  * Give X11 clients the compositor's cursor theme and size, hold the
+    cross-fade until they have painted their new size, and keep their frame
+    extents outside the window body.
+  * Fix the menubar keeping its open menu while an application renumbers its
+    menus, the launcher keeping its search field focused, the dock and the
+    launcher following the icon theme, and the lock screen showing the
+    picture the accounts service holds.
+  * Let the hardware media keys control the current player, and turn the
+    battery level yellow while the power saver profile is on.
+  * The switcher, the window cycle, the desks, the activation token service
+    and the swapd are this fork's own and are unchanged by the merge.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Thu, 12 Nov 2026 12:02:15 +0530
+
+viginity-compositor (1.0~git20261112111616.93dc3e9-1+sanjaim1) trixie; urgency=medium
+
+  * Switch through windows, not applications: Alt+Tab lists one entry per
+    window of the desk in use, most recently used first, so two windows of
+    the same application are each reachable.
+  * Show a live preview of every window in the switcher, drawn from the
+    window's own scene node as the overview draws them, with its title and
+    application icon under it and a ring around the selected card.
+  * Lay the cards out four to a row as Windows' switcher does, the rest
+    wrapping below; the panel shows five rows and the wheel over it scrolls
+    through the rest.
+  * Bring forward only the chosen window, restoring it if it was minimized,
+    and keep other desks' windows out of the list.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Thu, 12 Nov 2026 11:16:16 +0530
+
+viginity-compositor (1.0~git20261111211500.12ce605-1+sanjaim1) trixie; urgency=medium
+
+  * Add org.viginity.Activation1, a narrow D-Bus service that mints an
+    xdg-activation token for the desktop portal. It accepts only the
+    installed portal binary, which must be root-owned and writable by no
+    one else, so a link opened from a chat client or web app brings the
+    browser window forward.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Wed, 11 Nov 2026 21:15:00 +0530
+
+viginity-compositor (1.0~git20261111175150.d14f1d4-1+sanjaim1) trixie; urgency=medium
+
+  * Add viginity-swapd, a small system service that grows disk swap behind
+    zram when free swap runs low, so the desktop no longer freezes when
+    the compressed pool fills. It is installed enabled and grows in 8 GiB
+    files that keep 20 GiB free on the root filesystem, then removes
+    redundant files when memory is comfortable again.
+  * Recommend earlyoom so the OOM killer acts before the desktop stalls.
+  * Add unit tests for the swap policy, configuration parser and /proc
+    readers.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Wed, 11 Nov 2026 17:51:50 +0530
+
+viginity-compositor (1.0~git20261108092047.cf46d9a-1+sanjaim1) trixie; urgency=medium
+
+  * Keep window activation when a press lands on an unowned auxiliary
+    surface, so an X11 override-redirect menu stays open and dispatches
+    the click (VLC's right-click audio track menu).
+  * Add a regression test for that press.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Sun, 08 Nov 2026 09:20:47 +0530
+
+viginity-compositor (1.0~git20261107144000.e1b58f5-1+sanjaim1) trixie; urgency=medium
+
+  * Local fork build.
+  * Carry the NVIDIA cross-device modeset fix.
+  * Normalize the desktop origin so Xwayland keeps pointer input when a
+    display is placed left of or above the primary output.
+
+ -- sanjaim89 <sanjaim89@users.noreply.codeberg.org>  Sat, 07 Nov 2026 14:40:00 +0530

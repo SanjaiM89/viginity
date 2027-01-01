@@ -1,0 +1,11 @@
+etc/viginity/swapd.conf
+etc/pam.d/viginity-auth
+usr/lib/systemd/system/viginity-swapd.service
+usr/bin/viginity-compositor
+usr/bin/viginity-displayctl
+usr/bin/viginity-screenshot
+usr/libexec/viginity-auth-helper
+usr/libexec/viginity-swapd
+usr/share/applications/viginity-screenshot.desktop
+usr/share/viginity-compositor/shell/
+usr/share/licenses/viginity-compositor/

@@ -1,0 +1,27 @@
+#!/bin/sh
+
+set -e
+
+# base-files ships Debian's login banners and motd. Replace them with
+# Viginity's; \n and \l in /etc/issue are expanded by getty (hostname and
+# tty).
+cat > /etc/issue <<'EOF'
+Viginity 0.0.1 \n \l
+EOF
+cat > /etc/issue.net <<'EOF'
+Viginity 0.0.1
+EOF
+
+cat > /etc/motd <<'EOF'
+Welcome to Viginity 0.0.1 (trixie).
+
+The programs included in this system are free software; the exact
+distribution terms for each program are described in the individual
+files in /usr/share/doc/*/copyright.
+EOF
+
+# Keep the base-files template in sync so /etc/motd stays Viginity's if
+# base-files is reinstalled or upgraded.
+if [ -f /usr/share/base-files/motd ]; then
+    cp /etc/motd /usr/share/base-files/motd
+fi

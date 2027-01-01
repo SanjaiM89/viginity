@@ -1,0 +1,6 @@
+Types: deb
+URIs: https://viginity.lazyconverter.space/reef
+Suites: trixie-nightly
+Components: main
+Architectures: amd64 arm64
+Signed-By: /usr/share/keyrings/viginity-reef.asc

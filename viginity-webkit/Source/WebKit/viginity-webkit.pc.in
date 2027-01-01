@@ -1,0 +1,10 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+libdir=@LIB_INSTALL_DIR@
+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@/viginity-webkit
+
+Name: viginity-webkit
+Description: WebKit for Viginity
+URL: https://github.com/SanjaiM89/viginity
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lviginity-webkit
+Cflags: -I${includedir}

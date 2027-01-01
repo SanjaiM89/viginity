@@ -1,0 +1,12 @@
+viginity-qt-plugins (1.0-1) UNRELEASED; urgency=medium
+
+  * Move the packaging to https://github.com/SanjaiM89/viginity
+  * Version every Viginity package 1.0.
+
+ -- Reion Wong <reionwong@gmail.com>  Tue, 20 Oct 2026 07:03:33 +0800
+
+viginity-qt-plugins (0.6) UNRELEASED; urgency=high
+
+  * Initial release (ViginityOS)  <reionwong@gmail.com>
+
+ -- Reion Wong <reionwong@gmail.com>  Sun, 21 Nov 2021 13:52:29 +0800

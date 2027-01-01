@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.viginity.Privacy
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-privacy
+User=root
+SystemdService=viginity-privacy.service

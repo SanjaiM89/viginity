@@ -1,0 +1,29 @@
+Source: xdg-desktop-portal-viginity
+Section: x11
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               viginity-toolkit,
+               pkg-config,
+               libwayland-bin,
+               libwayland-dev,
+               wayland-protocols (>= 1.39),
+               libdrm-dev,
+               libgbm-dev,
+               libpipewire-0.3-dev,
+               libsystemd-dev
+Standards-Version: 4.7.2
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: xdg-desktop-portal-viginity
+Architecture: any
+Depends: xdg-desktop-portal,
+         desktop-file-utils,
+         viginity-toolkit,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: viginity-compositor
+Description: xdg-desktop-portal backend for Viginity
+ File chooser, screenshot, screen cast and the other desktop portals of the
+ Viginity desktop, for sandboxed and other applications.

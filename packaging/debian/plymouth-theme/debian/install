@@ -1,0 +1,4 @@
+viginity-logo /usr/share/plymouth/themes/
+viginity-text /usr/share/plymouth/themes/
+grub/viginity /usr/share/grub/themes/
+debian/viginity-plymouth-theme.cfg /etc/default/grub.d/

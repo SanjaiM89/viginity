@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Viginity (Wayland)
+Comment=Viginity desktop session
+Exec=/usr/bin/viginity-wayland-session
+TryExec=/usr/bin/viginity-compositor
+Type=Application
+DesktopNames=Viginity;
+X-GDM-SessionRegisters=true

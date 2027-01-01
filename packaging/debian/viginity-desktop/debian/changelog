@@ -1,0 +1,7 @@
+viginity-desktop (1.0) UNRELEASED; urgency=medium
+
+  * Initial release.
+  * Version every Viginity package 1.0.
+  * Add viginity-release, which names the system Viginity in os-release.
+
+ -- Reion Wong <reionwong@gmail.com>  Tue, 20 Oct 2026 07:03:34 +0800

@@ -1,0 +1,130 @@
+Description: Ask the Viginity compositor for an activation token
+ Some applications, such as web apps and chat clients, present links through
+ the OpenURI portal without an activation token. Without a token the window
+ that opens has no reason to be brought forward, so an existing browser window
+ stays where it is. Mint a token from org.viginity.Activation1 when the caller
+ sent none. The compositor only hands a token to this process.
+Forwarded: not-needed
+Author: sanjaim89 <sanjaim89@users.noreply.codeberg.org>
+Last-Update: 2026-11-11
+
+--- a/src/open-uri.c
++++ b/src/open-uri.c
+@@ -232,6 +232,71 @@
+   return FALSE;
+ }
+ 
++#define VIGINITY_ACTIVATION_NAME "org.viginity.Activation1"
++#define VIGINITY_ACTIVATION_PATH "/org/viginity/Activation1"
++#define VIGINITY_ACTIVATION_INTERFACE "org.viginity.Activation1"
++
++/* Applications such as web apps and chat clients open links through the
++ * portal without an activation token. The window that opens then has no
++ * reason to be brought forward, and an existing browser window stays where
++ * it is. Viginity's compositor hands a token to this process alone, so ask
++ * it when the caller sent none. */
++static char *
++viginity_activation_token (void)
++{
++  g_autoptr(GDBusConnection) bus = NULL;
++  g_autoptr(GVariant) reply = NULL;
++  g_autoptr(GError) error = NULL;
++  char *token = NULL;
++
++  bus = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &error);
++  if (bus == NULL)
++    {
++      g_debug ("No session bus for an activation token: %s", error->message);
++      return NULL;
++    }
++
++  reply = g_dbus_connection_call_sync (bus,
++                                       VIGINITY_ACTIVATION_NAME,
++                                       VIGINITY_ACTIVATION_PATH,
++                                       VIGINITY_ACTIVATION_INTERFACE,
++                                       "CreateToken",
++                                       NULL,
++                                       G_VARIANT_TYPE ("(s)"),
++                                       G_DBUS_CALL_FLAGS_NONE,
++                                       2000,
++                                       NULL,
++                                       &error);
++  if (reply == NULL)
++    {
++      g_debug ("Cannot create an activation token: %s", error->message);
++      return NULL;
++    }
++
++  g_variant_get (reply, "(s)", &token);
++  return token;
++}
++
++/* The request's token, from the caller or minted once before the launch. */
++static const char *
++request_activation_token (XdpRequest *request)
++{
++  const char *token = g_object_get_data (G_OBJECT (request), "activation-token");
++
++  if (token == NULL)
++    {
++      char *minted = viginity_activation_token ();
++
++      if (minted != NULL)
++        {
++          g_object_set_data_full (G_OBJECT (request), "activation-token", minted, g_free);
++          token = minted;
++        }
++    }
++
++  return token;
++}
++
+ static gboolean
+ launch_application_with_uri (const char *choice_id,
+                              const char *uri,
+@@ -380,6 +445,9 @@
+ 
+       g_variant_lookup (options, "activation_token", "&s", &activation_token);
+ 
++      if (activation_token == NULL)
++        activation_token = request_activation_token (request);
++
+       if (launch_application_with_uri (choice, uri, parent_window, writable, activation_token, NULL))
+         update_permissions_store (xdp_app_info_get_id (request->app_info), content_type, choice);
+     }
+@@ -732,19 +800,21 @@
+           g_autoptr(GVariantBuilder) uris_builder = NULL;
+           g_autofree char* item_uri = g_filename_to_uri (real_path, NULL, NULL);
+           g_autoptr(GDBusConnection) bus = NULL;
++          const char *token;
+ 
+           bus = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &local_error);
+ 
+           uris_builder = g_variant_builder_new (G_VARIANT_TYPE ("as"));
+           g_variant_builder_add (uris_builder, "s", item_uri);
+ 
++          token = request_activation_token (request);
+           if (bus)
+             result = g_dbus_connection_call_sync (bus,
+                                                   FILE_MANAGER_DBUS_NAME,
+                                                   FILE_MANAGER_DBUS_PATH,
+                                                   FILE_MANAGER_DBUS_IFACE,
+                                                   FILE_MANAGER_SHOW_ITEMS,
+-                                                  g_variant_new ("(ass)", uris_builder, activation_token ? activation_token : ""),
++                                                  g_variant_new ("(ass)", uris_builder, token ? token : ""),
+                                                   NULL,   /* ignore returned type */
+                                                   G_DBUS_CALL_FLAGS_NONE,
+                                                   -1,
+@@ -859,10 +929,11 @@
+         {
+           /* Launch the app directly */
+           g_autoptr(GError) error = NULL;
++          const char *token = activation_token ? activation_token : request_activation_token (request);
+ 
+           g_debug ("Skipping app chooser");
+ 
+-          gboolean result = launch_application_with_uri (app, uri, parent_window, writable, activation_token, &error);
++          gboolean result = launch_application_with_uri (app, uri, parent_window, writable, token, &error);
+           if (request->exported)
+             {
+               if (!result)

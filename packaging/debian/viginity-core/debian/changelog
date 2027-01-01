@@ -1,0 +1,12 @@
+viginity-core (1.0-1) UNRELEASED; urgency=medium
+
+  * Move the packaging to https://github.com/SanjaiM89/viginity
+  * Version every Viginity package 1.0.
+
+ -- Reion Wong <reionwong@gmail.com>  Tue, 20 Oct 2026 07:03:34 +0800
+
+viginity-core (0.8) UNRELEASED; urgency=high
+
+  * Initial release (ViginityOS)  <reionwong@gmail.com>
+
+ -- Reion Wong <reionwong@gmail.com>  Sat, 29 Jan 2022 03:14:11 +0800

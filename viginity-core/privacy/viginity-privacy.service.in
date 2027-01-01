@@ -1,0 +1,9 @@
+[Unit]
+Description=Viginity camera and microphone switches
+
+[Service]
+Type=dbus
+BusName=org.viginity.Privacy
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-privacy
+StateDirectory=viginity-privacy
+Restart=on-failure

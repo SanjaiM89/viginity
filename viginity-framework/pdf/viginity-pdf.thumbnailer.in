@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-pdf-thumbnailer
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-pdf-thumbnailer %i %o %s
+MimeType=application/pdf;

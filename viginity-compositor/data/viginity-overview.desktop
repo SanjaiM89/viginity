@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Overview
+Comment=See all open windows and desktops at once
+Icon=viginity-overview
+Exec=dbus-send --session --type=method_call --dest=org.viginity.Shortcuts1 /org/viginity/Shortcuts1 org.viginity.Shortcuts1.performAction string:toggle-overview
+Terminal=false
+StartupNotify=false
+Categories=Utility;
+Keywords=overview;windows;desktops;desks;switch;
+OnlyShowIn=Viginity;

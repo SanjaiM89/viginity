@@ -1,0 +1,6 @@
+services:
+  build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: viginity-spotlight-rust:latest

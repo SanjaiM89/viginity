@@ -1,0 +1,20 @@
+Source: viginity-text-editor
+Section: editors
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               viginity-toolkit,
+               libicu-dev,
+               libpcre2-dev,
+               pkg-config
+Standards-Version: 4.7.2
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-text-editor
+Architecture: any
+Depends: viginity-toolkit,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: ViginityOS Text Editor
+ Open, edit and save plain text files.

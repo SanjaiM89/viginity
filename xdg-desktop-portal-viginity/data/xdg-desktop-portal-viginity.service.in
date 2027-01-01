@@ -1,0 +1,10 @@
+[Unit]
+Description=Viginity desktop portal
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.viginity
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/xdg-desktop-portal-viginity
+Restart=on-failure

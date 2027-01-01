@@ -1,0 +1,56 @@
+Source: viginity-compositor
+Section: x11
+Priority: optional
+Maintainer: sanjaim89 <sanjaim89@users.noreply.codeberg.org>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               ninja-build,
+               pkg-config,
+               viginity-toolkit (>= 1.0~git20261102091239.fbd5e09),
+               viginity-framework (>= 1.0~git20261030081743.dc479f9),
+               libdrm-dev,
+               libegl-dev,
+               libgbm-dev,
+               libgles-dev,
+               libharfbuzz-dev,
+               libfreetype-dev,
+               libfontconfig-dev,
+               libicu-dev,
+               libinput-dev,
+               libpam0g-dev,
+               libpipewire-0.3-dev,
+               libseat-dev,
+               libudev-dev,
+               libwayland-dev (>= 1.23),
+               libxkbcommon-dev,
+               libxcb1-dev,
+               libxcb-composite0-dev,
+               libxcb-shape0-dev,
+               libxcb-sync-dev,
+               libxcb-xfixes0-dev,
+               wayland-protocols (>= 1.39)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://codeberg.org/sanjaim89/viginity_compositor
+Vcs-Git: https://codeberg.org/sanjaim89/viginity_compositor.git
+Vcs-Browser: https://codeberg.org/sanjaim89/viginity_compositor
+
+Package: viginity-compositor
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         viginity-toolkit (>= 1.0~git20261102091239.fbd5e09),
+         viginity-framework (>= 1.0~git20261030081743.dc479f9),
+         dbus-bin
+Recommends: xwayland,
+            pipewire-bin,
+            earlyoom
+Description: ViginityOS Wayland compositor and desktop shell
+ The Viginity desktop's display server: DRM/KMS output, input, window
+ management, server-side decorations, animations and the lock screen, with
+ the status bar, dock, launcher, notifications and screen capture built in.
+ X11 applications run through Xwayland when it is installed.
+ .
+ This package is built from the personal fork at
+ https://codeberg.org/sanjaim89/viginity_compositor and carries local fixes
+ for NVIDIA hybrid graphics and Xwayland pointer input.

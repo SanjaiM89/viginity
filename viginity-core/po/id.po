@@ -1,0 +1,310 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: viginity-core\n"
+"Report-Msgid-Bugs-To: https://github.com/SanjaiM89/viginity\n"
+"POT-Creation-Date: 2026-11-22 18:34+0800\n"
+"PO-Revision-Date: 2026-10-20 09:33+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: viginity-services/battery/battery.cpp
+msgid "Calculating…"
+msgstr "Menghitung…"
+
+#: viginity-services/battery/battery.cpp
+#, python-brace-format
+msgid "{time} until fully charged"
+msgstr "{time} hingga terisi penuh"
+
+#: viginity-services/battery/battery.cpp
+#, python-brace-format
+msgid "{time} remaining"
+msgstr "{time} tersisa"
+
+#: viginity-services/battery/battery.cpp
+msgid "Fully charged."
+msgstr "Terisi penuh."
+
+#: viginity-services/battery/battery.cpp
+#, python-brace-format
+msgid "Charging paused at {percent}%"
+msgstr "Pengisian dijeda pada {percent}%"
+
+#: viginity-services/battery/battery.cpp
+msgid "Not charging"
+msgstr "Tidak mengisi daya"
+
+#. TRANSLATORS: days in a short battery time such as "1d 2h 5m".
+#: viginity-services/battery/battery.cpp
+#, python-brace-format
+msgid "{n}d"
+msgstr "{n}h"
+
+#. TRANSLATORS: hours in a short battery time such as "2h 5m".
+#: viginity-services/battery/battery.cpp
+#, python-brace-format
+msgid "{n}h"
+msgstr "{n}j"
+
+#. TRANSLATORS: minutes in a short battery time such as "2h 5m".
+#: viginity-services/battery/battery.cpp
+#, python-brace-format
+msgid "{n}m"
+msgstr "{n}m"
+
+#. TRANSLATORS: when the battery was last fully charged, under a minute ago.
+#: viginity-services/battery/battery.cpp
+msgid "now"
+msgstr "baru saja"
+
+#: viginity-services/battery/battery.cpp
+#, python-brace-format
+msgid "{time} ago"
+msgstr "{time} yang lalu"
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Low Battery"
+msgstr "Baterai Lemah"
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Battery Critically Low"
+msgstr "Baterai Sangat Lemah"
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Battery Empty"
+msgstr "Baterai Habis"
+
+#: viginity-services/battery/batterywarning.cpp
+#, python-brace-format
+msgid "{percent}% of battery remaining ({time})."
+msgstr "Baterai tersisa {percent}% ({time})."
+
+#: viginity-services/battery/batterywarning.cpp
+#, python-brace-format
+msgid "{percent}% of battery remaining."
+msgstr "Baterai tersisa {percent}%."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Save your work and connect to power. The computer will shut down when the battery is nearly empty."
+msgstr "Simpan pekerjaan Anda dan sambungkan ke daya. Komputer akan dimatikan saat baterai hampir habis."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Connect to power. The computer will hibernate when the battery is nearly empty."
+msgstr "Sambungkan ke daya. Komputer akan berhibernasi saat baterai hampir habis."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Save your work and connect to power. The computer will go to sleep when the battery is nearly empty."
+msgstr "Simpan pekerjaan Anda dan sambungkan ke daya. Komputer akan tidur saat baterai hampir habis."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Connect to power soon."
+msgstr "Segera sambungkan ke daya."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "The computer is about to shut down. Connect to power to keep it running."
+msgstr "Komputer akan segera dimatikan. Sambungkan ke daya agar tetap menyala."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "The computer is about to hibernate. Connect to power to keep it running."
+msgstr "Komputer akan segera berhibernasi. Sambungkan ke daya agar tetap menyala."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "The computer is about to go to sleep. Connect to power to keep it running."
+msgstr "Komputer akan segera tidur. Sambungkan ke daya agar tetap menyala."
+
+#: viginity-services/battery/batterywarning.cpp
+msgid "Connect to power now."
+msgstr "Sambungkan ke daya sekarang."
+
+#: viginity-services/bundlerunner/installdialog.cpp
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Cancel"
+msgstr "Batal"
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Install"
+msgstr "Instal"
+
+#: viginity-services/bundlerunner/installdialog.cpp
+#: viginity-services/crash/crashdialog.cpp
+msgid "OK"
+msgstr "OK"
+
+#: viginity-services/bundlerunner/installdialog.cpp
+#, python-brace-format
+msgid "To open “{name}”, Reef has to be downloaded and installed."
+msgstr "Untuk membuka “{name}”, Reef harus diunduh dan diinstal."
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Installing…"
+msgstr "Menginstal…"
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Downloading…"
+msgstr "Mengunduh…"
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Looking for Reef…"
+msgstr "Mencari Reef…"
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Reef is not available for this computer."
+msgstr "Reef tidak tersedia untuk komputer ini."
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Reef could not be installed."
+msgstr "Reef tidak dapat diinstal."
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Stop"
+msgstr "Hentikan"
+
+#: viginity-services/bundlerunner/installdialog.cpp
+msgid "Install Reef"
+msgstr "Instal Reef"
+
+#: viginity-services/crash/crashdialog.cpp
+#, python-brace-format
+msgid "“{name}” quit unexpectedly"
+msgstr "“{name}” keluar secara tak terduga"
+
+#: viginity-services/crash/crashdialog.cpp
+msgid "Close"
+msgstr "Tutup"
+
+#: viginity-services/crash/crashdialog.cpp
+msgid "Reopen"
+msgstr "Buka Ulang"
+
+#: viginity-services/crash/crashdialog.cpp
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Alasan: {reason}"
+
+#: viginity-services/crash/crashdialog.cpp
+msgid "It is restarted automatically."
+msgstr "Aplikasi ini dimulai ulang secara otomatis."
+
+#: viginity-services/crash/crashmanager.cpp
+msgid "Application Runtime"
+msgstr "Runtime Aplikasi"
+
+#: viginity-services/locale/language.cpp
+msgid "Some applications may need to be restarted for the change to take effect."
+msgstr "Beberapa aplikasi mungkin perlu dimulai ulang agar perubahan diterapkan."
+
+#: viginity-services/permissions/permissionprompt.cpp
+#, python-brace-format
+msgid "Share your screen with “{name}”"
+msgstr "Bagikan layar Anda dengan “{name}”"
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Choose a display or a window. What is shown on it will be visible to the application until it stops sharing."
+msgstr "Pilih layar atau jendela. Apa yang ditampilkan di sana akan terlihat oleh aplikasi hingga aplikasi berhenti berbagi."
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Choose a window. Its contents will be visible to the application until it stops sharing."
+msgstr "Pilih jendela. Isinya akan terlihat oleh aplikasi hingga aplikasi berhenti berbagi."
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Choose a display. Everything shown on it, including other windows, will be visible to the application until it stops sharing."
+msgstr "Pilih layar. Semua yang ditampilkan di sana, termasuk jendela lain, akan terlihat oleh aplikasi hingga aplikasi berhenti berbagi."
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Share"
+msgstr "Bagikan"
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Windows"
+msgstr "Jendela"
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Displays"
+msgstr "Layar"
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Always allow this app"
+msgstr "Selalu izinkan aplikasi ini"
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Let “An app” control this computer?"
+msgstr "Izinkan “Sebuah aplikasi” mengendalikan komputer ini?"
+
+#: viginity-services/permissions/permissionprompt.cpp
+#, python-brace-format
+msgid "Let “{name}” control this computer?"
+msgstr "Izinkan “{name}” mengendalikan komputer ini?"
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "It will see your screen and use the pointer and keyboard until you stop it with the Stop button in the menu bar. Using the pointer or keyboard yourself pauses it, and it cannot answer system dialogs like this one."
+msgstr "Aplikasi ini akan melihat layar Anda serta menggunakan penunjuk dan keyboard hingga Anda menghentikannya dengan tombol Berhenti di bilah menu. Jika Anda sendiri menggunakan penunjuk atau keyboard, aplikasi akan dijeda, dan aplikasi tidak dapat menjawab dialog sistem seperti ini."
+
+#: viginity-services/permissions/permissionprompt.cpp
+msgid "Allow"
+msgstr "Izinkan"
+
+#: viginity-services/softwareupdate/softwareupdate.cpp
+msgid "Updates Installed"
+msgstr "Pembaruan Terinstal"
+
+#: viginity-services/softwareupdate/softwareupdate.cpp
+msgid "Restart the computer to finish installing them."
+msgstr "Mulai ulang komputer untuk menyelesaikan penginstalannya."
+
+#: viginity-services/softwareupdate/softwareupdate.cpp
+msgid "Software Updates Available"
+msgstr "Pembaruan Perangkat Lunak Tersedia"
+
+#: viginity-services/softwareupdate/softwareupdate.cpp
+#, python-brace-format
+msgid "{n} update is available for this computer."
+msgid_plural "{n} updates are available for this computer."
+msgstr[0] "{n} pembaruan tersedia untuk komputer ini."
+
+#: session/processmanager.cpp
+msgid "Log out cancelled"
+msgstr "Keluar log dibatalkan"
+
+#: session/processmanager.cpp
+msgid "Restart cancelled"
+msgstr "Mulai ulang dibatalkan"
+
+#: session/processmanager.cpp
+msgid "Shutdown cancelled"
+msgstr "Mematikan dibatalkan"
+
+#: session/processmanager.cpp
+msgid "An application cancelled it."
+msgstr "Sebuah aplikasi membatalkannya."
+
+#: session/processmanager.cpp
+msgid "An application did not quit."
+msgstr "Sebuah aplikasi tidak mau keluar."
+
+#: session/processmanager.cpp
+#, python-brace-format
+msgid "{name} cancelled it."
+msgstr "{name} membatalkannya."
+
+#: session/processmanager.cpp
+#, python-brace-format
+msgid "{name} did not quit."
+msgstr "{name} tidak mau keluar."
+
+#. TRANSLATORS: the sender of a notification from the session itself.
+#: session/processmanager.cpp
+msgid "System"
+msgstr "Sistem"
+
+#: session/viginity-wayland.desktop
+msgid "Viginity (Wayland)"
+msgstr "Viginity (Wayland)"
+
+#: session/viginity-wayland.desktop
+msgid "Viginity desktop session"
+msgstr "Sesi desktop Viginity"

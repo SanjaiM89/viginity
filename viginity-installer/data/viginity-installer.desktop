@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install Viginity
+Comment=Install Viginity on this computer
+Exec=viginity-installer
+Icon=system-software-install
+Terminal=false
+Categories=System;
+Keywords=Installer;Install;Setup;Disk;
+StartupNotify=true

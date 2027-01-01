@@ -1,0 +1,40 @@
+Building the Debian package
+===========================
+
+This source tree is a personal fork of the Viginity compositor. The Debian
+packaging builds one binary package, `viginity-compositor`, containing the
+compositor, the display and screenshot tools, the PAM helper, the shell
+artwork, and the screenshot desktop entry.
+
+Install the build dependencies:
+
+    sudo apt install build-essential debhelper cmake ninja-build pkg-config \
+        viginity-toolkit viginity-framework \
+        libdrm-dev libegl-dev libgbm-dev libgles-dev \
+        libharfbuzz-dev libfreetype-dev libfontconfig-dev libicu-dev \
+        libinput-dev libpam0g-dev libpipewire-0.3-dev libseat-dev \
+        libudev-dev libwayland-dev libxkbcommon-dev \
+        libxcb1-dev libxcb-composite0-dev libxcb-shape0-dev \
+        libxcb-sync-dev libxcb-xfixes0-dev wayland-protocols
+
+Build a binary package only:
+
+    dpkg-buildpackage -b -uc -us
+
+The `.deb` is created in the parent directory. Install it with:
+
+    sudo apt install ../viginity-compositor_*_amd64.deb
+
+The install prefix is /usr so the embedded shell artwork path resolves to
+/usr/share/viginity-compositor/shell. Do not build this package with the
+default /usr/local prefix; the dock launcher artwork would not load.
+
+Version scheme
+--------------
+
+The version is date-based and keeps the upstream base version:
+
+    1.0~git<YYYYMMDDHHMMSS>.<fork-commit>-1+sanjaim1
+
+The date must be later than the Viginity nightly repository's version so apt
+prefers this package. Update `debian/changelog` when the fork changes.

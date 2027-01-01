@@ -1,0 +1,2 @@
+find_package(ViginityClients REQUIRED COMPONENTS networkmanager)
+target_link_libraries(settings-core PUBLIC Viginity::NetworkManagerClient)

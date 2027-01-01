@@ -1,0 +1,56 @@
+Source: viginity-desktop
+Section: metapackages
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-desktop
+Architecture: all
+Depends: viginity-calculator,
+         viginity-calendar,
+         viginity-clock,
+         viginity-compositor,
+         viginity-core,
+         viginity-disk-utility,
+         viginity-dm,
+         viginity-filemanager,
+         viginity-framework,
+         viginity-icon-theme,
+         viginity-plymouth-theme,
+         viginity-preview,
+         viginity-qt-plugins,
+         viginity-release,
+         viginity-settings,
+         viginity-system-monitor,
+         viginity-terminal,
+         viginity-text-editor,
+         viginity-toolkit,
+         viginity-video-player,
+         viginity-wallpapers,
+         sound-theme-freedesktop,
+         wl-clipboard,
+         xdg-desktop-portal-viginity,
+         ${misc:Depends}
+Recommends: viginity-computer-use,
+            fonts-inter,
+            fonts-noto-cjk,
+            fonts-noto-color-emoji,
+            fonts-noto-core,
+            fonts-noto-mono
+Description: Viginity desktop environment
+ This metapackage installs the complete Viginity desktop: the compositor and
+ shell, the display manager, the system components and the applications.
+ It also makes Firefox show its menus in the global menu bar by default.
+
+Package: viginity-release
+Section: admin
+Architecture: all
+Depends: base-files, ${misc:Depends}
+Description: Viginity release information
+ This package names the system Viginity in /usr/lib/os-release, which
+ /etc/os-release points to, in place of the Debian file, which it moves
+ aside. The system stays compatible with Debian: it keeps Debian's
+ codename and declares itself Debian-like.

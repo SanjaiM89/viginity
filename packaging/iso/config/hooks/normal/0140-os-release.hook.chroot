@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -e
+
+# live-build's bootstrap copies Debian's os-release to /etc/os-release as a
+# regular file (adding the live image fields), so it no longer follows
+# /usr/lib/os-release, which viginity-release replaces with Viginity's. Point
+# /etc/os-release back at it, as on an installed system.
+if [ -f /usr/lib/os-release ] && grep -q '^NAME="Viginity"' /usr/lib/os-release; then
+    ln -sf ../usr/lib/os-release /etc/os-release
+fi

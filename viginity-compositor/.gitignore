@@ -1,0 +1,4 @@
+build/
+build-usr/
+build-install/
+obj-*/

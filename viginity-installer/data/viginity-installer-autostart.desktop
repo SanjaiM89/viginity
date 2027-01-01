@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Viginity
+Exec=viginity-installer --autostart
+TryExec=viginity-installer
+NoDisplay=true
+OnlyShowIn=Viginity;

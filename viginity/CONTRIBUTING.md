@@ -1,0 +1,19 @@
+# Contributing to Viginity
+
+## Design Philosophy and Non-goals
+
+When choosing defaults, Viginity gives priority to what people are used
+to on a Mac. Menus, shortcuts, and gestures should feel familiar without
+any setup.
+
+**Viginity does not accept new settings as a way to avoid making a design
+decision.**
+
+If a menu closes before you can click an item, fix the menu. Nobody
+should have to adjust a timer to use it.
+
+If you propose a setting, explain who needs it and why a better default
+wouldn't solve the problem.
+
+For layout, see the [Design Rules](docs/design-rules.md). For a different
+visual style, you can share a [community look](https://github.com/SanjaiM89/viginity).

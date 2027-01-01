@@ -1,0 +1,22 @@
+Source: viginity-terminal
+Section: devel
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               viginity-toolkit,
+               viginity-ghostty-vt-dev,
+               libpcre2-dev,
+               libxkbcommon-dev,
+               pkg-config
+Standards-Version: 4.7.2
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-terminal
+Architecture: any
+Depends: viginity-toolkit,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Provides: x-terminal-emulator
+Description: ViginityOS Terminal
+ Run interactive shells and command-line programs in a terminal window.

@@ -1,0 +1,37 @@
+#!/bin/sh
+# Runs the session through the login shell so profiles apply (sddm's wayland-session).
+
+# A killed session cannot withdraw its settings from the user manager.
+clear_viginity_session() {
+    systemctl --user show-environment 2>/dev/null | (
+        set --
+        desktop=
+        while IFS= read -r entry; do
+            case "$entry" in
+                XDG_CURRENT_DESKTOP=Viginity) desktop=Viginity ;;
+                DESKTOP_SESSION=Viginity|XDG_SESSION_DESKTOP=Viginity|GSETTINGS_BACKEND=keyfile|QT_QPA_PLATFORMTHEME=viginity|QT_QPA_UPDATE_IDLE_TIME=10)
+                    set -- "$@" "${entry%%=*}" ;;
+            esac
+        done
+        if [ "$desktop" = Viginity ]; then
+            systemctl --user unset-environment XDG_CURRENT_DESKTOP "$@" >/dev/null 2>&1 || :
+        fi
+    )
+}
+clear_viginity_session
+
+case $SHELL in
+  */bash|*/zsh)
+    exec "$SHELL" --login -c 'exec "$@"' - "$@"
+    ;;
+  */fish)
+    [ -f /etc/profile ] && . /etc/profile
+    [ -f "$HOME/.profile" ] && . "$HOME/.profile"
+    exec "$SHELL" --login -c 'exec $argv' "$@"
+    ;;
+  *)
+    [ -f /etc/profile ] && . /etc/profile
+    [ -f "$HOME/.profile" ] && . "$HOME/.profile"
+    exec "$@"
+    ;;
+esac

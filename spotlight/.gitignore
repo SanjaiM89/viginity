@@ -1,0 +1,9 @@
+/target/
+build/
+pkg/
+*.deb
+/tmp/
+.commandcode/
+.claude/
+*.AppImage
+*.log

@@ -1,0 +1,106 @@
+# Rust Spotlight AppImage Build and Runtime Dockerfile
+# This builds the AppImage and runs it in an isolated container
+
+FROM ubuntu:22.04
+
+# Install build dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    ninja-build \
+    wget \
+    curl \
+    xz-utils \
+    git \
+    appimagetool \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create appimage isolation directory
+RUN mkdir -p /appimage-isolation
+
+# Copy project files
+COPY . /appspotlight
+
+WORKDIR /appspotlight
+
+# Build the AppImage using AppImageKit
+RUN appimagetool \
+    --output=/appspotlight/rsut/rsut.AppImage \
+    /appspotlight/target/release/rsut \
+    --no-stdin \
+    --strip \
+    --no-execute \
+    --no-readme
+
+# Create a runtime container to run the AppImage
+FROM ubuntu:22.04
+
+# Install AppImage isolation
+RUN mkdir -p /appimage-isolation && \
+    ln -sfn /appimage-isolation /usr/share/appimage-isolation/
+
+# Set environment
+ENV PATH="/appspotlight/rsut/appimagetool:/appspotlight/rsut/appimagetool"
+ENV HOME=/home/sanjaim
+
+# Copy AppImage
+COPY /appspotlight/rsut/rsut.AppImage /appimage-isolation/
+
+# Create user
+RUN useradd -m -s /bin/bash -u 1000 -g plugs sanjaim
+
+# Set permissions
+RUN chmod 755 /appimage-isolation/
+
+# Copy user to runtime container
+RUN usermod -u 1000 -g plugs sanjaim
+
+# Set environment
+ENV PATH="/appspotlight/rsut/appimagetool:/appspotlight/rsut/appimagetool"
+ENV HOME=/home/sanjaim
+
+# Create appimage directory
+RUN mkdir -p /home/sanjaim/Desktop/spotlight/rsut/appimage
+
+# Copy AppImage to home directory
+COPY /appimage-isolation/ /home/sanjaim/Desktop/spotlight/rsut/appimage/
+
+# Set permissions
+RUN chmod 755 /home/sanjaim/Desktop/spotlight/rsut/appimage/
+
+# Set environment variables for AppImage
+ENV PATH="/appspotlight/rsut/appimagetool:/appspotlight/rsut/appimagetool"
+ENV CARGO_HOME=/appspotlight/.cargo
+
+# Create Cargo home
+RUN mkdir -p /appspotlight/.cargo
+
+# Copy Cargo files
+COPY Cargo.toml /appspotlight/.cargo/
+
+# Copy source files
+COPY src/ /appspotlight/src/
+
+# Copy platform files
+COPY platform/ /appspotlight/platform/
+COPY core/ /appspotlight/core/
+COPY utils/ /appspotlight/utils/
+COPY ui/ /appspotlight/ui/
+
+COPY config/ /appspotlight/config/
+COPY dbus/ /appspotlight/dbus/
+COPY desktop/ /appspotlight/desktop/
+
+# Set permissions
+RUN chmod -R 755 /appspotlight
+
+# Set environment
+ENV PATH="/appspotlight/rsut/appimagetool:/appspotlight/rsut/appimagetool"
+ENV HOME=/home/sanjaim
+ENV CARGO_HOME=/appspotlight/.cargo
+
+# Set working directory
+WORKDIR /appspotlight
+
+# Create a command to run the AppImage
+CMD ["/appimage-isolation/rsut"]

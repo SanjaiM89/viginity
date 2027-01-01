@@ -1,0 +1,27 @@
+#!/bin/sh
+
+set -e
+
+# live-build hard-codes Debian in the generated bootloader configs and the
+# disk info file. Binary hooks run in the image directory (binary/), after the
+# bootloader files are generated and before the checksums and the ISO image
+# are written. The visible boot splash is rendered from
+# config/bootloaders/*/splash.svg, so it is already Viginity's.
+
+for file in isolinux/*.cfg boot/grub/*.cfg boot/grub/live-theme/theme.txt boot/grub/themes/*/theme.txt; do
+    if [ -f "$file" ]; then
+        sed -i -e 's|Debian GNU/Linux|Viginity|g' "$file"
+    fi
+done
+
+# live-build writes "<title> <version> "<codename>" - Snapshot ..." here, with
+# its hard-coded Debian title and the chroot's VERSION_ID.
+if [ -f .disk/info ]; then
+    sed -i -e 's|^Debian GNU/Linux [^ ]*|Viginity 0.0.1|' -e 's|Debian GNU/Linux|Viginity|g' .disk/info
+fi
+
+# Fail the build if any Debian-branded text is left in the boot files.
+if grep -R -I -n -i 'debian' isolinux boot/grub .disk/info 2>/dev/null; then
+    echo "0210-rename-branding: Debian branding remains in the files above" >&2
+    exit 1
+fi

@@ -1,0 +1,12 @@
+viginity-plymouth-theme (1.0-1) UNRELEASED; urgency=medium
+
+  * Move the packaging to https://github.com/SanjaiM89/viginity
+  * Version every Viginity package 1.0.
+
+ -- Reion Wong <reionwong@gmail.com>  Wed, 28 Oct 2026 09:50:00 +0800
+
+viginity-plymouth-theme (0.5) UNRELEASED; urgency=low
+
+  * Initial release (Viginity)  <reionwong@gmail.com>
+
+ -- Reion Wong <reionwong@gmail.com>  Thu, 16 Sep 2021 02:31:42 +0800

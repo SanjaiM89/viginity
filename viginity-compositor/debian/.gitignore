@@ -1,0 +1,8 @@
+.debhelper/
+viginity-compositor/
+*.debhelper.log
+tmp/
+files
+debhelper-build-stamp
+*.substvars
+*.postrm.debhelper

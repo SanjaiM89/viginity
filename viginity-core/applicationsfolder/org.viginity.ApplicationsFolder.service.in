@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.viginity.ApplicationsFolder
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-applications-folder
+User=root
+SystemdService=viginity-applications-folder.service

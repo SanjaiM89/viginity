@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+		-DBUILD_TESTING=OFF
+
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/tmp
+
+override_dh_auto_test:
+	# BUILD_TESTING=OFF, so the build tree has no "test" target.
+
+# The compositor embeds the shell artwork path at build time. debhelper already
+# passes -DCMAKE_INSTALL_PREFIX=/usr, which makes that path
+# /usr/share/viginity-compositor/shell; do not override it here.

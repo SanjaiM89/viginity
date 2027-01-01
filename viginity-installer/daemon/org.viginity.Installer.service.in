@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.viginity.Installer
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/viginity-installer-service
+User=root
+SystemdService=viginity-installer.service

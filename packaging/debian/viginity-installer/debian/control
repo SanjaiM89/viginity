@@ -1,0 +1,27 @@
+Source: viginity-installer
+Section: admin
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               viginity-toolkit,
+               libicu-dev,
+               pkg-config
+Standards-Version: 4.7.2
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-installer
+Architecture: any
+Depends: viginity-toolkit,
+         cryptsetup-initramfs,
+         dmsetup,
+         dosfstools,
+         e2fsprogs,
+         fdisk,
+         squashfs-tools,
+         util-linux,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Viginity installer
+ Installs Viginity from the live system onto a disk. It is meant for the live
+ image only: installing the system removes it.

@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.viginity.ClockAlarms
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/viginity-clock-alarms
