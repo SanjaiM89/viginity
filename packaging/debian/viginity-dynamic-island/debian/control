@@ -1,0 +1,27 @@
+Source: viginity-dynamic-island
+Section: x11
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: ca-certificates,
+               curl,
+               debhelper-compat (= 13),
+               libfontconfig-dev,
+               libfreetype-dev,
+               libwayland-dev,
+               libxkbcommon-dev,
+               libxkbcommon-x11-dev,
+               pkg-config
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-dynamic-island
+Architecture: any
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: viginity-compositor
+Description: Viginity Dynamic Island notification pill
+ The top-bar notification pill and media island for the Viginity desktop.
+ It receives notifications from the compositor over D-Bus and shows them as
+ an auto-collapsing preview, opens on hover at the centre of the top bar and
+ expands into a notification, media and history card on click.

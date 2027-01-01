@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	true
+
+override_dh_auto_build:
+	sh debian/ensure-rust.sh build --release --locked
+
+override_dh_auto_test:
+	true
+
+override_dh_auto_install:
+	install -Dm755 target/release/viginity-dynamic-island \
+		debian/viginity-dynamic-island/usr/bin/viginity-dynamic-island
+	install -Dm644 data/viginity-dynamic-island.desktop \
+		debian/viginity-dynamic-island/etc/xdg/autostart/viginity-dynamic-island.desktop

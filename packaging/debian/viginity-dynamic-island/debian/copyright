@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: viginity-dynamic-island
+Source: https://github.com/SanjaiM89/viginity
+
+Files: *
+Copyright: 2026 Reion Wong <reionwong@gmail.com>
+License: BSD-3-Clause
+ Comment: The notification pill is written in Rust with GPUI and keeps its
+ notices in the crate sources and Cargo.lock.

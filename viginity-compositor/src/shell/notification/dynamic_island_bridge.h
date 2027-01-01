@@ -78,6 +78,7 @@ private:
     TaskManager *m_tasks = nullptr;
     ApplicationLauncher *m_launcher = nullptr;
     bool m_clientActive = false;
+    bool m_expanded = false;
     std::optional<base::Rect> m_inputRegion;
     std::unique_ptr<base::dbus::Object> m_object;
     std::vector<base::Subscription> m_subscriptions;

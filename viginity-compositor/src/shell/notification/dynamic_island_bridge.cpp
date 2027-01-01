@@ -56,11 +56,9 @@ DynamicIslandBridge::DynamicIslandBridge(dbus::Connection *bus,
                 refreshClientState();
         }));
         m_subscriptions.push_back(m_wm->pointerPressed.connect([this](wm::Window *target) {
-            if (!m_clientActive)
+            if (!m_clientActive || !m_expanded)
                 return;
             if (target && target->applicationId() == "viginity-dynamic-island")
-                return;
-            if (m_inputRegion && m_inputRegion->height() <= 44)
                 return;
             if (m_object)
                 m_object->emitSignal("CollapseRequested");
@@ -82,6 +80,8 @@ void DynamicIslandBridge::refreshClientState()
     }
     if (active != m_clientActive) {
         m_clientActive = active;
+        if (!active)
+            m_expanded = false;
         clientActiveChanged(m_clientActive);
     }
 }
@@ -167,6 +167,8 @@ bool DynamicIslandBridge::registerService()
         applyInputRegion(base::Rect(x, y, width, height));
     }, dbus::ArgumentNames{{"x", "y", "width", "height"}, {}});
     object->addMethod("ClearInputRegion", [this] { clearInputRegion(); });
+    object->addMethod("SetExpanded", [this](bool expanded) { m_expanded = expanded; },
+                      dbus::ArgumentNames{{"expanded"}, {}});
     object->addSignal("NotificationAdded", "(usssssasa{sv}is)");
     object->addSignal("NotificationReplaced", "(usssssasa{sv}is)");
     object->addSignal("NotificationRemoved", "uu");
@@ -207,7 +209,7 @@ void DynamicIslandBridge::requestToggle()
 {
     if (!m_object)
         return;
-    if (m_inputRegion && m_inputRegion->height() > 44)
+    if (m_expanded)
         m_object->emitSignal("CollapseRequested");
     else
         m_object->emitSignal("ToggleRequested");

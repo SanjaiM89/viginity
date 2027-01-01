@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Viginity Dynamic Island
+Comment=Top-bar notification pill and media island
+Exec=/usr/bin/viginity-dynamic-island --mode bridge
+TryExec=/usr/bin/viginity-dynamic-island
+NoDisplay=true
+OnlyShowIn=Viginity;
+X-GNOME-Autostart-enabled=true

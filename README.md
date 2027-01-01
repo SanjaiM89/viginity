@@ -24,7 +24,7 @@ Everything lives in one repository: the desktop, the apps, the themes, the Debia
 | `viginity-webkit` | the web engine (a WebKit port based on WPE WebKit) |
 | `viginity-computer-use` | MCP server that lets agent apps see and use the desktop, with permission |
 | `viginity` | the distribution repository: docs and design rules |
-| `viginity_dynamic_island` | the dynamic island shell component |
+| `viginity-dynamic-island` | the dynamic island shell component |
 | `viginity_xdorg` | packaging of xdg-desktop-portal 1.20.3 for Viginity |
 | `xdg-desktop-portal-viginity` | the xdg-desktop-portal backend |
 | `qt-plugins` | Qt platform theme: dark mode, system fonts and icons, file chooser |
