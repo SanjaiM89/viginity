@@ -6,7 +6,7 @@
 #   web/index.sh [ARCH NAME SIZE DATE]...
 set -Eeuo pipefail
 
-FINGERPRINT="7724 A6E5 6B06 3761 8BB8  1AC1 D1D9 10CC 0F16 5DD9"
+FINGERPRINT="1C4D 4D1B 20E2 9055 9F4E  276D 6D53 50FF E4E8 446A"
 BLOG="https://viginity.lazyconverter.space/blog/how-viginity-is-built/"
 VERSION="$(awk '$1 == "viginity-desktop" { print $2 }' "$(dirname "$0")/../versions")"
 
@@ -123,7 +123,7 @@ sudo apt update
 sudo apt install viginity-desktop</code></pre>
 
 <h2>Signing key</h2>
-<pre><code>Viginity Archive &lt;sanjai@myyahoo.com&gt;
+<pre><code>Viginity Archive Signing Key &lt;sanjai@myyahoo.com&gt;
 ed25519, fingerprint $FINGERPRINT</code></pre>
 <p>Packages in the repository are signed with it.</p>
 

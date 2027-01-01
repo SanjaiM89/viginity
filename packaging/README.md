@@ -64,8 +64,8 @@ rest from the last publish as they are; a change to `versions` or
 `debian/build.sh` rebuilds everything:
 
 The repository is served at <https://os.lazyconverter.space/reef> and signed with
-the Viginity archive key (`Viginity Archive <sanjai@myyahoo.com>`, ed25519,
-fingerprint `7724 A6E5 6B06 3761 8BB8  1AC1 D1D9 10CC 0F16 5DD9`):
+the Viginity archive key (`Viginity Archive Signing Key <sanjai@myyahoo.com>`, ed25519,
+fingerprint `1C4D 4D1B 20E2 9055 9F4E  276D 6D53 50FF E4E8 446A`):
 
 ```
 sudo curl -fsSLo /etc/apt/keyrings/viginity.asc https://os.lazyconverter.space/reef/viginity.asc
