@@ -63,9 +63,13 @@ publish, along with every package built against one of them, and takes the
 rest from the last publish as they are; a change to `versions` or
 `debian/build.sh` rebuilds everything:
 
+The repository is served at <https://os.lazyconverter.space/reef> and signed with
+the Viginity archive key (`Viginity Archive <sanjai@myyahoo.com>`, ed25519,
+fingerprint `7724 A6E5 6B06 3761 8BB8  1AC1 D1D9 10CC 0F16 5DD9`):
+
 ```
-sudo curl -fsSLo /etc/apt/keyrings/viginity.asc https://viginity.lazyconverter.space/debian/viginity.asc
-echo "deb [signed-by=/etc/apt/keyrings/viginity.asc] https://viginity.lazyconverter.space/debian trixie-nightly main" \
+sudo curl -fsSLo /etc/apt/keyrings/viginity.asc https://os.lazyconverter.space/reef/viginity.asc
+echo "deb [signed-by=/etc/apt/keyrings/viginity.asc] https://os.lazyconverter.space/reef trixie-nightly main" \
   | sudo tee /etc/apt/sources.list.d/viginity.list
 sudo apt update
 sudo apt install viginity-desktop
@@ -73,9 +77,11 @@ sudo apt install viginity-desktop
 
 ## ISO
 
-The ISO installs `viginity-desktop` from viginity.lazyconverter.space. CI builds it for
-amd64 and arm64 after each package publish; to build it locally for the
-machine's architecture, as root:
+The ISO installs `viginity-desktop` from os.lazyconverter.space/reef and fetches
+Debian packages from os.lazyconverter.space/debian and
+os.lazyconverter.space/debian-security. CI builds it for amd64 and arm64 after
+each package publish; to build it locally for the machine's architecture, as
+root:
 
 ```shell
 iso/build.sh

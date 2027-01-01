@@ -6,7 +6,7 @@
 #   web/index.sh [ARCH NAME SIZE DATE]...
 set -Eeuo pipefail
 
-FINGERPRINT="5F52 7F0C B976 4BA0 AF99  BAE5 F4A4 30BC 9E10 91A7"
+FINGERPRINT="7724 A6E5 6B06 3761 8BB8  1AC1 D1D9 10CC 0F16 5DD9"
 BLOG="https://viginity.lazyconverter.space/blog/how-viginity-is-built/"
 VERSION="$(awk '$1 == "viginity-desktop" { print $2 }' "$(dirname "$0")/../versions")"
 
@@ -115,24 +115,23 @@ for scripts.</p>
 <h2>APT repository for Debian 13</h2>
 <p>To add Viginity Desktop to Debian 13 (trixie) on amd64 or arm64, download the key,
 check that its fingerprint is the one below, and add the repository:</p>
-<pre><code>sudo curl -fsSLo /etc/apt/keyrings/viginity.asc https://viginity.lazyconverter.space/debian/viginity.asc
+<pre><code>sudo curl -fsSLo /etc/apt/keyrings/viginity.asc https://os.lazyconverter.space/reef/viginity.asc
 gpg --show-keys /etc/apt/keyrings/viginity.asc
-echo "deb [signed-by=/etc/apt/keyrings/viginity.asc] https://viginity.lazyconverter.space/debian trixie-nightly main" \\
+echo "deb [signed-by=/etc/apt/keyrings/viginity.asc] https://os.lazyconverter.space/reef trixie-nightly main" \\
   | sudo tee /etc/apt/sources.list.d/viginity.list
 sudo apt update
 sudo apt install viginity-desktop</code></pre>
 
 <h2>Signing key</h2>
-<pre><code>Viginity Archive &lt;reionwong@gmail.com&gt;
+<pre><code>Viginity Archive &lt;sanjai@myyahoo.com&gt;
 ed25519, fingerprint $FINGERPRINT</code></pre>
-<p>Only the build workflow can sign with it.</p>
+<p>Packages in the repository are signed with it.</p>
 
 <h2>What went into the packages</h2>
-<p><a href="/debian/dists/trixie-nightly/commits">commits</a> lists the commit of every
+<p><a href="https://os.lazyconverter.space/reef/dists/trixie-nightly/commits">commits</a> lists the commit of every
 project the newest build used, and
-<a href="/debian/dists/trixie-nightly/SHA256SUMS">SHA256SUMS</a> the checksum of every
-file it made. Each file also has a
-<a href="https://github.com/SanjaiM89/viginity">build provenance attestation</a>.</p>
+<a href="https://os.lazyconverter.space/reef/dists/trixie-nightly/SHA256SUMS">SHA256SUMS</a> the checksum of every
+file it made.</p>
 EOF
   footer
 }

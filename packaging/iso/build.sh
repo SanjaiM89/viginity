@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Builds the Viginity live ISO with live-build. Run as root.
 #
-# By default the image installs the viginity-* packages from the public archive
-# described by the committed config/archives/viginity.list, signed with the key
-# in config/archives/viginity.key.
+# Debian packages are fetched from https://os.lazyconverter.space/debian and
+# https://os.lazyconverter.space/debian-security, and the image keeps those
+# mirrors configured. The viginity-* packages come from the public archive
+# described by the committed config/archives/viginity.list
+# (https://os.lazyconverter.space/reef), signed with the key in
+# config/archives/viginity.key.
 #
 # To build against a local (or otherwise alternate, unsigned) APT repository
 # without changing the committed archive configuration:
@@ -19,7 +22,7 @@
 # written; live-build removes that list from the chroot before the live
 # filesystem is packed and this script deletes it and restores the committed
 # files on exit (including after an interrupted build). The image therefore
-# ships neither the local URL nor the old key, and git sees no change to
+# ships neither the local URL nor the committed key, and git sees no change to
 # config/archives. sudo resets the environment, so pass --repo when invoking
 # the script through sudo.
 #
@@ -146,6 +149,12 @@ else
         --binary-image "$IMAGE" \
         "${OPTIONS[@]}" \
         --archive-areas "main contrib non-free-firmware" \
+        --mirror-bootstrap "https://os.lazyconverter.space/debian/" \
+        --mirror-chroot "https://os.lazyconverter.space/debian/" \
+        --mirror-binary "https://os.lazyconverter.space/debian/" \
+        --mirror-chroot-security "https://os.lazyconverter.space/debian-security/" \
+        --mirror-binary-security "https://os.lazyconverter.space/debian-security/" \
+        --mirror-debian-installer "https://os.lazyconverter.space/debian/" \
         --apt-recommends false \
         --debootstrap-options "--include=ca-certificates" \
         --iso-application "Viginity 0.0.1" \
