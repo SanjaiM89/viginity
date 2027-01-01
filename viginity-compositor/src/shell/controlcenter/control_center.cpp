@@ -187,6 +187,7 @@ size_t ControlCenter::index(Panel panel)
     case Panel::Bluetooth:
         return 4;
     case Panel::NotificationCenter:
+    case Panel::Calendar:
         break;
     }
     return 0;
@@ -194,7 +195,7 @@ size_t ControlCenter::index(Panel panel)
 
 bool ControlCenter::hasPanel(Panel panel) const
 {
-    return panel != Panel::NotificationCenter;
+    return panel != Panel::NotificationCenter && panel != Panel::Calendar;
 }
 
 bool ControlCenter::isOpen(Panel panel) const
@@ -374,6 +375,7 @@ void ControlCenter::openPanel(Panel panel, ShellWindow *bar, const base::Rect &a
         open.panel = new BatteryPanel(*m_services);
         break;
     case Panel::NotificationCenter:
+    case Panel::Calendar:
         return;
     }
     if (open.panel) {

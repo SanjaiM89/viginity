@@ -45,6 +45,7 @@
 #include "ui/embedded_window.h"
 #include "ui/menu.h"
 #include "ui/theme.h"
+#include "wm/dock_layout_manager.h"
 #include "wm/status_items.h"
 #include "wm/window.h"
 #include "wm/window_manager.h"
@@ -457,8 +458,20 @@ TEST_F(MenuBarViewTest, AnIconTogglesItsPanelUnderItsPlate)
     EXPECT_FALSE(bar->clock()->isPlateShown());
     EXPECT_TRUE(surface->backgroundBlurRect().isEmpty());
 
+    // The clock opens the calendar, under its own item.
     click(clock.x + 20, 16);
-    EXPECT_EQ(1u, panels.opened.size());
+    ASSERT_EQ(2u, panels.opened.size());
+    EXPECT_EQ(Panel::Calendar, panels.opened.back());
+    EXPECT_EQ(bar->window(), panels.lastBar);
+    EXPECT_EQ(int(clock.x), panels.lastAnchor.x());
+    EXPECT_EQ(32, panels.lastAnchor.height());
+    EXPECT_TRUE(bar->clock()->isChecked());
+    EXPECT_TRUE(bar->panelOpen());
+
+    click(clock.x + 20, 16);
+    EXPECT_EQ(2u, panels.opened.size());
+    EXPECT_FALSE(bar->clock()->isChecked());
+    EXPECT_FALSE(bar->panelOpen());
     bar->removePanels(&panels);
 }
 
@@ -848,6 +861,57 @@ TEST_F(MenuBarViewTest, AKeysLevelPopupHangsFromItsItemAndLightsIt)
     bar->setLevelPopup(nullptr);
     EXPECT_EQ(nullptr, popup.items);
     bar->removePanels(&panels);
+}
+
+TEST_F(MenuBarViewTest, TopBarHidesInFullscreenAndComesBackAtTheTopEdge)
+{
+    move(500, 400);
+    wm::DockLayoutManager layout {&manager};
+    layout.update();
+    layout.advance(1000);
+    layout.advance(1000 + wm::DockLayoutManager::kSlideDurationMs);
+    wm::Window *barWindow = bar->window()->wmWindow();
+    ASSERT_NE(nullptr, barWindow);
+    ASSERT_EQ(wm::DockAutoHideState::Shown, layout.autoHideState(barWindow));
+
+    // A fullscreen window on the bar's output puts the bar away.
+    auto pool = testsupport::makePool(kOutput.width() * kOutput.height() * 4);
+    auto surface = compositor.createSurface();
+    auto buffer = pool->createBuffer(kOutput.size(), 0, kOutput.width() * 4, render::PixelFormat::Bgrx8888, nullptr);
+    surface->attach(buffer, {});
+    surface->damage(base::Rect(base::Point(), kOutput.size()));
+    surface->commit();
+    compositor.updateTextures(renderer);
+    wm::Window *window = manager.createWindow(surface.get(), {.requestedSize = kOutput.size()});
+    window->setBounds(kOutput);
+    window->activate();
+    window->setFullscreen(true);
+    EXPECT_EQ(wm::WorkspaceState::Fullscreen, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(wm::DockVisibilityState::AutoHide, layout.visibilityState(barWindow));
+    EXPECT_EQ(wm::DockAutoHideState::Hidden, layout.autoHideState(barWindow));
+    layout.advance(2000);
+    layout.advance(2000 + wm::DockLayoutManager::kSlideDurationMs);
+    EXPECT_EQ(base::Point(0, -shell::MenuBarWindow::kHeight), barWindow->presentationOffset());
+    EXPECT_TRUE(barWindow->isPresentationHidden());
+
+    // The pointer at the top edge brings the bar back over the window.
+    manager.onPointerMotion(at(time += 20), base::PointF(500, 2));
+    test::runFor(std::chrono::milliseconds(wm::DockLayoutManager::kAutoHideDelayMs + 20));
+    EXPECT_EQ(wm::DockAutoHideState::Shown, layout.autoHideState(barWindow));
+    layout.advance(3000);
+    layout.advance(3000 + wm::DockLayoutManager::kSlideDurationMs);
+    EXPECT_EQ(base::Point(), barWindow->presentationOffset());
+    EXPECT_FALSE(barWindow->isPresentationHidden());
+
+    // Moving down off the bar hides it again.
+    manager.onPointerMotion(at(time += 20), base::PointF(500, 400));
+    test::runFor(std::chrono::milliseconds(wm::DockLayoutManager::kAutoHideDelayMs + 20));
+    EXPECT_EQ(wm::DockAutoHideState::Hidden, layout.autoHideState(barWindow));
+
+    // Leaving fullscreen brings the bar back for good.
+    window->setFullscreen(false);
+    EXPECT_EQ(wm::DockVisibilityState::Visible, layout.visibilityState(barWindow));
+    EXPECT_EQ(wm::DockAutoHideState::Shown, layout.autoHideState(barWindow));
 }
 
 TEST(MenuPopupTest, LabelsLoseTheirMnemonics)

@@ -183,7 +183,7 @@ MenuBarWindow::MenuBarWindow(Shell *shell, std::unique_ptr<MenuBar> menuBar)
     m_control = statusIcon("control", Panel::ControlCenter, std::nullopt);
     m_control->setIconName("control");
     m_clock = m_root->addChild<ClockItem>(this);
-    m_clock->onClicked = [this](const ui::PointerEvent &) { togglePanel(Panel::NotificationCenter); };
+    m_clock->onClicked = [this](const ui::PointerEvent &) { togglePanel(Panel::Calendar); };
     m_clock->onPreferredWidthChanged = [this] { layoutRow(); };
 
     m_window->setContentView(std::move(root));
@@ -294,7 +294,7 @@ bool MenuBarWindow::panelOpen() const
 {
     for (MenuBarPanels *panels : m_panels) {
         for (Panel panel : {Panel::ControlCenter, Panel::Network, Panel::Bluetooth, Panel::Volume, Panel::Battery,
-                            Panel::NotificationCenter}) {
+                            Panel::NotificationCenter, Panel::Calendar}) {
             if (panels->hasPanel(panel) && panels->isOpen(panel))
                 return true;
         }
@@ -550,6 +550,7 @@ BarItem *MenuBarWindow::itemFor(Panel panel) const
     case Panel::Battery:
         return m_battery;
     case Panel::NotificationCenter:
+    case Panel::Calendar:
         return m_clock;
     }
     return nullptr;
@@ -558,7 +559,7 @@ BarItem *MenuBarWindow::itemFor(Panel panel) const
 void MenuBarWindow::updateChecked()
 {
     for (Panel panel : {Panel::ControlCenter, Panel::Network, Panel::Bluetooth, Panel::Volume, Panel::Battery,
-                        Panel::NotificationCenter}) {
+                        Panel::NotificationCenter, Panel::Calendar}) {
         MenuBarPanels *panels = panelsFor(panel);
         const bool level = (panel == Panel::Volume && m_levelItem == Item::Sound)
                 || (panel == Panel::ControlCenter && m_levelItem == Item::ControlCenter);

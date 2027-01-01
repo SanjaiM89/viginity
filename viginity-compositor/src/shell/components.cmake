@@ -181,6 +181,8 @@ add_library(viginity-shell-bar-items STATIC
 target_link_libraries(viginity-shell-bar-items PUBLIC viginity-shell viginity-shell-menubar)
 find_package(ViginityClients REQUIRED COMPONENTS appearance)
 add_library(viginity-shell-menubar-view STATIC
+    src/shell/menubar/calendar_popup.cpp
+    src/shell/menubar/calendar_popup.h
     src/shell/menubar/menu_popup.cpp
     src/shell/menubar/menu_popup.h
     src/shell/menubar/device_usage.cpp

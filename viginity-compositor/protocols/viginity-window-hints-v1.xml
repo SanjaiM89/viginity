@@ -192,11 +192,10 @@
       <description summary="the bars a fullscreen window shows along its top">
         For a window in the fullscreen state that draws bars along its top,
         such as a title bar or toolbar, height logical pixels tall. Over a
-        fullscreen window that has not made this request, the panel along
-        the top edge of the output does not come back to the pointer at the
-        top edge. Once it has, the pointer there brings the panel over the
-        window, and the pointer anywhere over the panel or over a band this
-        tall below it keeps the panel there. With push 1 the compositor moves the whole
+        fullscreen window the panel along the top edge of the output hides,
+        and the pointer at the top edge brings it back over the window;
+        while the pointer is anywhere over the panel or over a band this
+        tall below it, the panel stays. With push 1 the compositor moves the whole
         window down with the panel as it comes in, and back up as it leaves,
         so the bars stay whole below it; with push 0 the window stays where
         it is, under the panel, and the client can follow fullscreen_reveal
@@ -226,9 +225,11 @@
     </request>
     <request name="unset_fullscreen_bars">
       <description summary="withdraw the fullscreen bars hint">
-        Restore the initial behavior on this surface. Moving the pointer
-        to the top edge no longer reveals the panel, even in the current
-        fullscreen presentation. A later set_fullscreen_bars enables it again.
+        Restore the initial behavior on this surface: the panel along the
+        top edge of the output still comes back to the pointer at the top
+        edge and stays while the pointer is over it, and the window is
+        neither pushed nor kept down by any height it gave. A later
+        set_fullscreen_bars sets them again.
       </description>
       <arg name="surface" type="object" interface="wl_surface"/>
     </request>

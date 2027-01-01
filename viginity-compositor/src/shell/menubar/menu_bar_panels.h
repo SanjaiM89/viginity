@@ -25,6 +25,7 @@ public:
         Volume,
         Battery,
         NotificationCenter,
+        Calendar,
     };
 
     virtual ~MenuBarPanels() = default;

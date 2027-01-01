@@ -71,6 +71,7 @@
 #include "shell/launchpad/launchpad.h"
 #include "shell/launchpad/launchpad_window.h"
 #include "shell/menubar/app_menus_view.h"
+#include "shell/menubar/calendar_popup.h"
 #include "shell/osd/osd.h"
 #include "shell/screenshot/screen_capture.h"
 #include "shell/screenshot/screen_grabber.h"
@@ -847,6 +848,7 @@ void CompositorShell::initShell()
                 [bar](bool active) { bar->setAgentControl(active); });
     }
     bar->setAppMenus(std::make_unique<shell::AppMenusView>(m_shell.get(), bar->appMenusHost()));
+    bar->addPanels(m_shell->addComponent(std::make_unique<shell::CalendarPopup>(m_shell.get(), menuBarService)));
     bar->setRecording(screenshot->isRecording());
     bar->onStopRecording = [screenshot] { screenshot->stopRecording(); };
     m_shellSubscriptions.push_back(screenshot->recordingChanged.connect(

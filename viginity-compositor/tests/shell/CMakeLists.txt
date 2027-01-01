@@ -39,3 +39,5 @@ target_compile_definitions(controlcenter_test PRIVATE VIGINITY_SOURCE_DIR="${PRO
 viginity_add_shell_test(menubar_view_test viginity-shell-menubar-view)
 target_compile_definitions(menubar_view_test PRIVATE VIGINITY_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 viginity_add_shell_test(app_menus_test viginity-shell-app-menus)
+viginity_add_shell_test(calendar_popup_test viginity-shell-menubar-view)
+target_compile_definitions(calendar_popup_test PRIVATE VIGINITY_SOURCE_DIR="${PROJECT_SOURCE_DIR}")

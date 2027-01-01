@@ -324,16 +324,15 @@ DockAutoHideState DockLayoutManager::computeAutoHideState(const Window *dock, co
     if (dock->role() == WindowRole::Dock && fullscreenCapturesPointer(output))
         return DockAutoHideState::Hidden;
 
-    if (isTopBar(dock, entry, output)) {
-        const Window *fullscreen = fullscreenWindowFor(output);
-        if (!fullscreen || !fullscreen->rootSurface() || !fullscreen->rootSurface()->hasFullscreenBars())
-            return DockAutoHideState::Hidden;
-    }
-
     if (m_pointer) {
         base::Rect region = shownRegion(reachedBounds(dock, entry.edge), output, entry.edge);
-        if (isTopBar(dock, entry, output))
-            region.setBottom(region.bottom() + fullscreenWindowFor(output)->rootSurface()->fullscreenBarsHeight());
+        if (isTopBar(dock, entry, output)) {
+            // A fullscreen window that asked for its own top bars keeps the
+            // panel shown while the pointer is over the band they take below it.
+            const Window *fullscreen = fullscreenWindowFor(output);
+            if (fullscreen && fullscreen->rootSurface() && fullscreen->rootSurface()->hasFullscreenBars())
+                region.setBottom(region.bottom() + fullscreen->rootSurface()->fullscreenBarsHeight());
+        }
         if (revealing && region.contains(m_pointer->toPoint()))
             return DockAutoHideState::Shown;
         if (revealStrip(output, entry.edge).contains(m_pointer->toPoint()))
