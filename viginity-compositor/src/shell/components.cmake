@@ -183,6 +183,8 @@ find_package(ViginityClients REQUIRED COMPONENTS appearance)
 add_library(viginity-shell-menubar-view STATIC
     src/shell/menubar/calendar_popup.cpp
     src/shell/menubar/calendar_popup.h
+    src/shell/menubar/calendar_month.cpp
+    src/shell/menubar/calendar_month.h
     src/shell/menubar/menu_popup.cpp
     src/shell/menubar/menu_popup.h
     src/shell/menubar/device_usage.cpp

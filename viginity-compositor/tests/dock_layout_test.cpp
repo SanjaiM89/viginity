@@ -7,6 +7,7 @@
 #include "base/geometry.h"
 #include "compositor/compositor.h"
 #include "compositor/surface.h"
+#include "display/display_manager.h"
 #include "fake_renderer.h"
 #include "input/input_manager.h"
 #include "input/pointer.h"
@@ -33,6 +34,32 @@ input::Timestamp at(int ms)
 
 const base::Rect kOutput(0, 0, 1000, 800);
 const base::Rect kDockBounds(200, 720, 600, 75);
+
+display::DisplaySnapshot physicalDisplay(const char *name, base::Size size)
+{
+    display::DisplaySnapshot result;
+    result.sessionId = display::DisplayId(name);
+    result.persistentKey = "edid-" + std::string(name);
+    result.portKey = "port-" + std::string(name);
+    result.connectorName = name;
+    result.devicePath = "/dev/dri/card0";
+    result.physicalSizeMm = {600, 340};
+    result.modes = {{size, 60000, 148500, size.width() + 100, size.height() + 50, 0, "mode", true}};
+    result.currentMode = result.modes.front();
+    return result;
+}
+
+display::LogicalDisplay logicalDisplay(const char *name, base::Rect bounds, bool primary)
+{
+    return {display::DisplayId(name),
+            {display::DisplayId(name)},
+            "Viginity-" + std::string(name),
+            bounds,
+            bounds.adjusted(0, 24, 0, 0),
+            {},
+            display::DisplayRotation::Normal,
+            primary};
+}
 
 class TestPointerDelegate : public input::PointerDelegate
 {
@@ -247,6 +274,8 @@ TEST_F(DockLayoutTest, PanelOnlyGivesWayToFullscreen)
     finishSlide();
     EXPECT_TRUE(panel->isPresentationHidden());
     EXPECT_EQ(base::Point(0, -30), panel->presentationOffset());
+    // Hidden, the panel leaves the pointer at the top edge to the window.
+    EXPECT_TRUE(panel->node()->isEventTargetingBlocked());
 
     // Any fullscreen window gets the panel back at the top edge, whether or
     // not it asked for fullscreen bars.
@@ -256,11 +285,13 @@ TEST_F(DockLayoutTest, PanelOnlyGivesWayToFullscreen)
     EXPECT_EQ(base::Point(), window->presentationOffset());
     finishSlide();
     EXPECT_EQ(base::Point(), panel->presentationOffset());
+    EXPECT_FALSE(panel->node()->isEventTargetingBlocked());
 
     // Leaving the panel hides it again.
     moveTo(base::PointF(500, 400));
     waitForReveal();
     EXPECT_EQ(DockAutoHideState::Hidden, layout.autoHideState(panel));
+    EXPECT_TRUE(panel->node()->isEventTargetingBlocked());
 
     window->setFullscreen(false);
     EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
@@ -866,6 +897,69 @@ TEST_F(DockLayoutTest, OnlyTheActiveFullscreenWindowIsPushedAndOnlyByTheBar)
     finishSlide();
     EXPECT_EQ(30, reveals.back());
     EXPECT_EQ(base::Point(0, 30), window->presentationOffset());
+}
+
+class MultiOutputDockLayoutTest : public DockLayoutTest
+{
+protected:
+    display::DisplayManager displays;
+    const base::Rect kSecondary {1000, 0, 800, 600};
+
+    void SetUp() override
+    {
+        DockLayoutTest::SetUp();
+        ASSERT_TRUE(displays.installHardware(
+                {"instance", "seat0", 1, {physicalDisplay("a", kOutput.size()), physicalDisplay("b", kSecondary.size())}}));
+        ASSERT_TRUE(displays.installApplied(
+                {"instance",
+                 1,
+                 1,
+                 {},
+                 {logicalDisplay("a", kOutput, true), logicalDisplay("b", kSecondary, false)},
+                 {{display::DisplayId("b"), display::DisplayId("a"), display::LayoutEdge::Right, 0}}}));
+        manager.setDisplayManager(&displays);
+        layout.update();
+    }
+
+    void TearDown() override
+    {
+        manager.setDisplayManager(nullptr);
+        DockLayoutTest::TearDown();
+    }
+};
+
+TEST_F(MultiOutputDockLayoutTest, FullscreenOnAnotherOutputLeavesTheTopBarAlone)
+{
+    Window *panel = makeWindow(base::Rect(0, 0, 1000, 30));
+    panel->setRole(WindowRole::Panel);
+    moveTo(base::PointF(500, 400));
+    layout.update();
+    ASSERT_EQ(WorkspaceState::Default, layout.workspaceStateFor(kOutput));
+    ASSERT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+
+    // A fullscreen window on the secondary output keeps the primary bar up.
+    Window *other = makeWindow(base::Rect(1100, 100, 300, 200));
+    other->activate();
+    other->setFullscreen(true);
+    EXPECT_EQ(WorkspaceState::Fullscreen, layout.workspaceStateFor(kSecondary));
+    EXPECT_EQ(WorkspaceState::Default, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+    EXPECT_FALSE(panel->node()->isEventTargetingBlocked());
+
+    // A fullscreen window on the bar's own output hides it, and only it.
+    Window *primary = makeWindow(base::Rect(100, 100, 300, 200));
+    primary->activate();
+    primary->setFullscreen(true);
+    EXPECT_EQ(WorkspaceState::Fullscreen, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(DockVisibilityState::AutoHide, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Hidden, layout.autoHideState(panel));
+
+    // Leaving fullscreen on the primary output restores the bar.
+    primary->setFullscreen(false);
+    EXPECT_EQ(WorkspaceState::Fullscreen, layout.workspaceStateFor(kSecondary));
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
 }
 
 } // namespace

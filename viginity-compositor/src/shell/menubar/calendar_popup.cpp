@@ -16,6 +16,7 @@
 #include "base/i18n.h"
 #include "base/locale.h"
 #include "core/main_loop.h"
+#include "shell/menubar/calendar_month.h"
 #include "shell/menubar/menu_bar.h"
 #include "shell/shell_data.h"
 #include "shell/shell_host.h"
@@ -53,37 +54,12 @@ constexpr double kNavButton = 28;
 constexpr double kFooterHeight = 30;
 constexpr double kFooterGap = 7;
 constexpr double kButtonPadding = 10;
-constexpr int kRows = 6;
-constexpr int kCols = 7;
-constexpr int kDays = kRows * kCols;
+constexpr int kRows = CalendarMonth::kRows;
+constexpr int kCols = CalendarMonth::kColumns;
+constexpr int kDays = CalendarMonth::kDays;
 constexpr double kHeight = kTopPadding + kTimeHeight + kTimeDateGap + kDateHeight + kSectionGap + 1
         + kSectionGap + kMonthRowHeight + kMonthWeekdayGap + kWeekdayHeight + 2 + kRows * kCellHeight
         + kSectionGap + 1 + kFooterGap + kFooterHeight + kBottomPadding;
-
-// Days since 1970-01-01 for a proleptic Gregorian date.
-int64_t daysFromCivil(int year, int month, int day)
-{
-    year -= month <= 2;
-    const int64_t era = (year >= 0 ? year : year - 399) / 400;
-    const unsigned yearOfEra = unsigned(year - era * 400);
-    const unsigned dayOfYear = (153 * unsigned(month + (month > 2 ? -3 : 9)) + 2) / 5 + unsigned(day) - 1;
-    const unsigned dayOfEra = yearOfEra * 365 + yearOfEra / 4 - yearOfEra / 100 + dayOfYear;
-    return era * 146097 + int64_t(dayOfEra) - 719468;
-}
-
-base::CalendarDate civilFromDays(int64_t days)
-{
-    days += 719468;
-    const int64_t era = (days >= 0 ? days : days - 146096) / 146097;
-    const unsigned dayOfEra = unsigned(days - era * 146097);
-    const unsigned yearOfEra = (dayOfEra - dayOfEra / 1460 + dayOfEra / 36524 - dayOfEra / 146096) / 365;
-    const int year = int(yearOfEra) + int(era * 400);
-    const unsigned dayOfYear = dayOfEra - (365 * yearOfEra + yearOfEra / 4 - yearOfEra / 100);
-    const unsigned monthPart = (5 * dayOfYear + 2) / 153;
-    const int day = int(dayOfYear - (153 * monthPart + 2) / 5 + 1);
-    const int month = int(monthPart) + (monthPart < 10 ? 3 : -9);
-    return {year + (month <= 2 ? 1 : 0), month, day};
-}
 
 int64_t nowSeconds()
 {
@@ -361,17 +337,12 @@ protected:
         const ui::Color line = theme.text.withAlpha(0.10);
         painter.fillRect({kPadding, m_divider1Y, kWidth - 2 * kPadding, 1}, line);
         painter.fillRect({kPadding, m_divider2Y, kWidth - 2 * kPadding, 1}, line);
-        if (!m_now || m_year <= 0 || m_now->date.year != m_year || m_now->date.month != m_month)
+        if (!m_now || !m_shown || !m_shown->contains(m_now->date))
             return;
-        for (int i = 0; i < kDays; ++i) {
-            if (!(m_cells[i] == m_now->date))
-                continue;
-            const ui::RectF cell = m_days[i]->geometry();
-            const ui::RectF circle {cell.x + (cell.width - kTodayCircle) / 2,
-                                    cell.y + (cell.height - kTodayCircle) / 2, kTodayCircle, kTodayCircle};
-            painter.fillEllipse(circle, theme.highlight);
-            break;
-        }
+        const ui::RectF cell = m_days[m_shown->indexOf(m_now->date.day)]->geometry();
+        const ui::RectF circle {cell.x + (cell.width - kTodayCircle) / 2,
+                                cell.y + (cell.height - kTodayCircle) / 2, kTodayCircle, kTodayCircle};
+        painter.fillEllipse(circle, theme.highlight);
     }
 
 private:
@@ -379,16 +350,8 @@ private:
     {
         if (m_year <= 0)
             return;
-        int year = m_year;
-        int month = m_month + delta;
-        if (month < 1) {
-            month = 12;
-            --year;
-        } else if (month > 12) {
-            month = 1;
-            ++year;
-        }
-        showMonth(year, month);
+        const CalendarMonth next = CalendarMonth(m_year, m_month, 1).shifted(delta);
+        showMonth(next.year(), next.month());
     }
 
     void updateGrid()
@@ -397,26 +360,24 @@ private:
             return;
         const base::Locale &locale = *m_locale;
         const int firstDay = std::clamp(locale.firstDayOfWeek(), 1, 7);
-        const base::CalendarDate first {m_year, m_month, 1};
-        const int offset = (first.dayOfWeek() - firstDay + 7) % 7;
-        const int64_t start = daysFromCivil(m_year, m_month, 1) - offset;
-        const bool viewingToday = m_now && m_now->date.year == m_year && m_now->date.month == m_month;
+        m_shown = CalendarMonth(m_year, m_month, firstDay);
+        const CalendarMonth &month = *m_shown;
+        const bool viewingToday = m_now && month.contains(m_now->date);
         const ui::Theme &theme = ui::Theme::current();
         for (int col = 0; col < kCols; ++col) {
             const int weekday = ((firstDay - 1 + col) % 7) + 1;
             m_weekdays[col]->setText(locale.standaloneDayName(weekday, base::Locale::FormatType::Narrow));
         }
         for (int i = 0; i < kDays; ++i) {
-            const base::CalendarDate date = civilFromDays(start + i);
-            m_cells[i] = date;
-            const bool inMonth = date.year == m_year && date.month == m_month;
+            const base::CalendarDate date = month.dateAt(i);
+            const bool inMonth = month.inMonth(i);
             const bool today = viewingToday && date == m_now->date;
             ui::Label *label = m_days[i];
             label->setText(locale.toString(date.day));
             label->setWeight(today ? 600 : inMonth ? 500 : 400);
             label->setColor(today ? theme.highlightedText : theme.text.withAlpha(inMonth ? 1.0 : 0.35));
         }
-        m_monthTitle->setText(locale.toString(first, "MMMM yyyy"));
+        m_monthTitle->setText(locale.toString(base::CalendarDate {month.year(), month.month(), 1}, "MMMM yyyy"));
         m_todayButton->setEnabled(!viewingToday);
         requestPaint();
     }
@@ -433,7 +394,7 @@ private:
     ui::RoundImageButton *m_next = nullptr;
     std::array<ui::Label *, kCols> m_weekdays {};
     std::array<ui::Label *, kDays> m_days {};
-    std::array<base::CalendarDate, kDays> m_cells {};
+    std::optional<CalendarMonth> m_shown;
     TextButton *m_todayButton = nullptr;
     TextButton *m_settingsButton = nullptr;
     double m_divider1Y = 0;
