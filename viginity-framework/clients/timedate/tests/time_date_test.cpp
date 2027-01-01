@@ -36,6 +36,8 @@ public:
 
     bool isReady() const { return m_ready; }
     bool askedInteractively() const { return m_interactive; }
+    int64_t timeUsec() const { return m_time; }
+    bool lastTimeRelative() const { return m_relative; }
 
 private:
     void run(std::promise<bool>& ready)
@@ -73,6 +75,20 @@ private:
             call.reply();
             object.emitPropertiesChanged({"Timezone"});
         });
+        object.addMethod("SetTime", "xbb", "", [this](MethodCall& call) {
+            int64_t usec = 0;
+            bool relative = true, interactive = false;
+            call.read(usec, relative, interactive);
+            m_interactive = call.message().allowsInteractiveAuthorization();
+            if (m_ntp) {
+                call.replyError("org.freedesktop.timedate1.AutomaticTimeSyncEnabled",
+                                "Automatic time synchronization is enabled");
+                return;
+            }
+            m_time = usec;
+            m_relative = relative;
+            call.reply();
+        });
         ready.set_value(object.publish());
         loop.run();
     }
@@ -82,6 +98,8 @@ private:
     LoopHandle m_handle;
     std::string m_timezone = "Asia/Singapore";
     bool m_ntp = true;
+    int64_t m_time = 0;
+    bool m_relative = true;
     std::atomic<bool> m_interactive = false;
     bool m_ready = false;
 };
@@ -149,4 +167,29 @@ TEST_F(TimeDateTest, SetsTheTimezone)
     ASSERT_TRUE(waitFor([&] { return error != "unset"; }));
     EXPECT_EQ(error, "Invalid or not installed time zone");
     EXPECT_EQ(timeDate.timezone(), "Europe/Berlin");
+}
+
+TEST_F(TimeDateTest, SetsTheClockOnceNetworkTimeIsOff)
+{
+    timedate::TimeDate timeDate(Connection::session(&m_loop));
+    constexpr int64_t kUsec = 1805077845000000;
+    std::string error = "unset";
+    timeDate.setTime(kUsec, [&](const std::string& message) { error = message; });
+    ASSERT_TRUE(waitFor([&] { return error != "unset"; }));
+    // timedated refuses a manual clock while network time is on.
+    EXPECT_FALSE(error.empty());
+    EXPECT_EQ(m_service->timeUsec(), 0);
+
+    error = "unset";
+    timeDate.setNtp(false, [&](const std::string& message) { error = message; });
+    ASSERT_TRUE(waitFor([&] { return error != "unset" && !timeDate.ntp(); }));
+    EXPECT_EQ(error, "");
+
+    error = "unset";
+    timeDate.setTime(kUsec, [&](const std::string& message) { error = message; });
+    ASSERT_TRUE(waitFor([&] { return error != "unset"; }));
+    EXPECT_EQ(error, "");
+    EXPECT_EQ(m_service->timeUsec(), kUsec);
+    EXPECT_FALSE(m_service->lastTimeRelative());
+    EXPECT_TRUE(m_service->askedInteractively());
 }

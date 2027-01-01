@@ -96,4 +96,14 @@ void TimeDate::setTimezone(const std::string& timezone, std::function<void(const
     }, timezone, true);
 }
 
+void TimeDate::setTime(int64_t usec, std::function<void(const std::string& error)> done)
+{
+    m_timeCall = m_service.callAsync("SetTime", [done](const dbus::Reply& reply) {
+        if (reply.isError())
+            fprintf(stderr, "Failed to set the clock: %s\n", reply.error().message.c_str());
+        if (done)
+            done(reply.isError() ? reply.error().message : std::string());
+    }, usec, false, true);
+}
+
 } // namespace viginity::timedate

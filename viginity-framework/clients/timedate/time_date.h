@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <functional>
 #include <string>
 
@@ -12,8 +13,9 @@
 namespace viginity::timedate {
 
 // The system clock's settings as org.freedesktop.timedate1 keeps them: the
-// time zone and network time. Read when made, so the first frame can show
-// them, and kept up to date from the service's PropertiesChanged.
+// time zone, network time and the clock itself. Read when made, so the first
+// frame can show them, and kept up to date from the service's
+// PropertiesChanged.
 class TimeDate
 {
 public:
@@ -37,6 +39,9 @@ public:
     // success; the values change once the service says so.
     void setNtp(bool enabled, std::function<void(const std::string& error)> done = {});
     void setTimezone(const std::string& timezone, std::function<void(const std::string& error)> done = {});
+    // Sets the clock to the given microseconds since the Unix epoch. The
+    // service refuses it while network time is on.
+    void setTime(int64_t usec, std::function<void(const std::string& error)> done = {});
 
     // After any value changed.
     base::Signal<> changed;
@@ -49,6 +54,7 @@ private:
     base::dbus::Match m_propertiesMatch;
     base::dbus::PendingCall m_ntpCall;
     base::dbus::PendingCall m_timezoneCall;
+    base::dbus::PendingCall m_timeCall;
     base::dbus::VariantMap m_values;
     bool m_available = false;
 };

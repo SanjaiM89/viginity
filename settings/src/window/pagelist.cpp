@@ -100,7 +100,7 @@ static std::vector<PageInfo> makePages()
          .parentId = "general"});
     add({.id = "datetime", .name = "datetime", .title = trNoop("Date & Time"), .icon = "datetime.svg",
          .iconColor = Color::rgb(0x418CFF),
-         .keywords = trNoop("clock, time zone, 24-hour time, NTP, sync"),
+         .keywords = trNoop("clock, date, time, manual, set date, set time, time zone, 24-hour time, NTP, sync"),
          .parentId = "general"});
     add({.id = "defaultapps", .name = "defaultapps", .title = trNoop("Default Apps"),
          .icon = "defaultapps.svg", .iconColor = Color::rgb(0x418CFF),
