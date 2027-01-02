@@ -3,12 +3,20 @@
 set -e
 
 if [ "$1" = configure ]; then
-	if ! grep -q '^Theme=' /etc/plymouth/plymouthd.conf 2>/dev/null; then
-		plymouth-set-default-theme viginity-logo
+	theme=
+	if [ -r /etc/plymouth/plymouthd.conf ]; then
+		theme=$(sed -n 's/^[[:space:]]*Theme=//p' /etc/plymouth/plymouthd.conf | tail -n 1)
 	fi
+	# Take over from a config without a theme and from the old boot theme;
+	# a theme the user picked is left alone.
+	case "$theme" in
+	""|cutefish-*)
+		plymouth-set-default-theme viginity-logo
+		;;
+	esac
 
-	if command -v update-initramfs >/dev/null 2>&1; then
-		update-initramfs -u
+	if command -v update-initramfs >/dev/null 2>&1 && ls /boot/vmlinuz-* >/dev/null 2>&1; then
+		update-initramfs -u -k all
 	fi
 
 	if [ -e /boot/grub/grub.cfg ] && command -v update-grub >/dev/null 2>&1; then
