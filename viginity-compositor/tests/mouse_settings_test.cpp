@@ -45,12 +45,12 @@ TEST(MouseSettings, PersistsWithoutDevicesAndNotifiesOnlyOnChanges)
     {
         MouseSettings settings(file);
         EXPECT_TRUE(settings.acceleration());
-        EXPECT_TRUE(settings.naturalScroll());
+        EXPECT_FALSE(settings.naturalScroll());
         int changes = 0;
         auto counting = settings.settingsChanged.connect([&changes] { ++changes; });
         settings.setLeftHanded(true);
         settings.setLeftHanded(true);
-        settings.setNaturalScroll(false);
+        settings.setNaturalScroll(true);
         settings.setAcceleration(false);
         settings.setPointerAcceleration(-0.8);
         EXPECT_EQ(changes, 4);
@@ -64,7 +64,7 @@ TEST(MouseSettings, PersistsWithoutDevicesAndNotifiesOnlyOnChanges)
     }
     MouseSettings restored(file);
     EXPECT_TRUE(restored.leftHanded());
-    EXPECT_FALSE(restored.naturalScroll());
+    EXPECT_TRUE(restored.naturalScroll());
     EXPECT_FALSE(restored.acceleration());
     EXPECT_DOUBLE_EQ(restored.pointerAcceleration(), -0.8);
     EXPECT_FALSE(restored.available());

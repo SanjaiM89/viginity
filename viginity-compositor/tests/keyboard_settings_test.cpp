@@ -149,26 +149,26 @@ TEST(KeyboardSettings, ASavedLayoutThatNoLongerAppliesFallsBack)
     EXPECT_NE(settings.layout(), "broken");
 }
 
-TEST(KeyboardSettings, TheShortcutConventionIsSavedAndStartsAsCommand)
+TEST(KeyboardSettings, TheShortcutConventionIsSavedAndStartsAsPc)
 {
     TemporaryDirectory directory;
     ASSERT_TRUE(directory.isValid());
     const std::string file = directory.filePath("compositor.conf");
     {
         KeyboardSettings settings(file);
-        EXPECT_EQ(settings.shortcutConvention(), ShortcutConvention::Command);
+        EXPECT_EQ(settings.shortcutConvention(), ShortcutConvention::Pc);
         int changes = 0;
         auto changesCounter = settings.shortcutConventionChanged.connect([&changes] { ++changes; });
         EXPECT_FALSE(settings.setShortcutConvention("mac"));
-        EXPECT_TRUE(settings.setShortcutConvention("pc"));
-        EXPECT_TRUE(settings.setShortcutConvention("pc"));
+        EXPECT_TRUE(settings.setShortcutConvention("command"));
+        EXPECT_TRUE(settings.setShortcutConvention("command"));
         EXPECT_EQ(changes, 1);
     }
     {
         KeyboardSettings restored(file);
-        EXPECT_EQ(restored.shortcutConvention(), ShortcutConvention::Pc);
-        EXPECT_EQ(restored.shortcutConventionName(), "pc");
-        EXPECT_TRUE(restored.setShortcutConvention("command"));
+        EXPECT_EQ(restored.shortcutConvention(), ShortcutConvention::Command);
+        EXPECT_EQ(restored.shortcutConventionName(), "command");
+        EXPECT_TRUE(restored.setShortcutConvention("pc"));
     }
     Settings stored(file);
     EXPECT_FALSE(stored.contains("Keyboard/shortcutConvention"));
@@ -203,6 +203,8 @@ TEST(KeyboardSettings, DBusPropertiesAndMethods)
     EXPECT_EQ(proxy.property<int32_t>("repeatInterval"), 25);
     EXPECT_EQ(proxy.property<std::string>("layout"), "fr");
     EXPECT_EQ(proxy.property<std::string>("shortcutConvention"), "pc");
+    EXPECT_EQ(invoke("setShortcutConvention", std::string("command")).value<bool>(), true);
+    EXPECT_EQ(proxy.property<std::string>("shortcutConvention"), "command");
 }
 
 // sd-bus names all arguments or none, so return values are "result".

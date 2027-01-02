@@ -145,8 +145,8 @@ KeyboardSettings::KeyboardSettings(const std::string &settingsFile)
                                           kMaxRepeatIntervalMs);
     m_layout = m_settings.stringValue("Keyboard/layout");
     m_systemLayout = readSystemKeyboardLayout();
-    if (m_settings.stringValue("Keyboard/shortcutConvention") == pcConvention)
-        m_shortcutConvention = ShortcutConvention::Pc;
+    if (m_settings.stringValue("Keyboard/shortcutConvention") == commandConvention)
+        m_shortcutConvention = ShortcutConvention::Command;
     m_numLock = m_settings.boolValue("Keyboard/numLock", false);
 }
 
@@ -315,7 +315,8 @@ bool KeyboardSettings::setShortcutConvention(const std::string &name)
         return true;
     m_shortcutConvention = convention;
     save("shortcutConvention",
-         convention == ShortcutConvention::Command ? std::nullopt : std::optional(name));
+         convention == ShortcutConvention::Command ? std::optional<std::string>(commandConvention)
+                                                   : std::nullopt);
     notify(shortcutConventionChanged, "shortcutConventionChanged");
     return true;
 }

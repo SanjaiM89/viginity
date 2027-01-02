@@ -90,7 +90,7 @@ private:
     int m_repeatInterval = 0;
     std::string m_layout;
     std::string m_systemLayout;
-    ShortcutConvention m_shortcutConvention = ShortcutConvention::Command;
+    ShortcutConvention m_shortcutConvention = ShortcutConvention::Pc;
     bool m_numLock = false;
     std::unique_ptr<DBusExport> m_object;
 };

@@ -53,7 +53,7 @@ private:
     base::Settings m_settings;
     bool m_available = false;
     bool m_leftHanded = false;
-    bool m_naturalScroll = true;
+    bool m_naturalScroll = false;
     bool m_acceleration = true;
     double m_pointerAcceleration = 0;
     std::unique_ptr<DBusExport> m_object;

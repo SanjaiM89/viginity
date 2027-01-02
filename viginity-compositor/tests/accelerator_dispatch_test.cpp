@@ -94,6 +94,31 @@ TEST_F(AcceleratorTest, ATapOfCommandOpensTheLauncherUnderTheCommandConvention)
     EXPECT_EQ(2, delegate.appListToggles);
 }
 
+TEST_F(AcceleratorTest, ThePcConventionIsTheDefaultAndAltDoesNothingOnItsOwn)
+{
+    wm::Window *window = makeWindow(base::Rect(100, 100, 300, 200));
+    manager.activation()->activate(window);
+
+    // The default convention is PC: Meta is the Windows/Super key.
+    EXPECT_EQ(input::ShortcutConvention::Pc, seat.shortcutConvention());
+    tap(KEY_LEFTALT);
+    EXPECT_EQ(0, delegate.appListToggles);
+    tap(KEY_LEFTMETA);
+    EXPECT_EQ(1, delegate.appListToggles);
+
+    chord({KEY_LEFTMETA}, KEY_V);
+    EXPECT_EQ(1, delegate.clipboardHistoryToggles);
+
+    wm::DesksController *desks = manager.desks();
+    chord({KEY_LEFTMETA, KEY_LEFTSHIFT}, KEY_EQUAL);
+    ASSERT_EQ(2u, desks->desks().size());
+    EXPECT_EQ(1, desks->activeDeskIndex());
+    chord({KEY_LEFTCTRL, KEY_LEFTMETA}, KEY_LEFT);
+    EXPECT_EQ(0, desks->activeDeskIndex());
+    chord({KEY_LEFTCTRL, KEY_LEFTMETA}, KEY_RIGHT);
+    EXPECT_EQ(1, desks->activeDeskIndex());
+}
+
 TEST_F(AcceleratorTest, WindowActionsApplyToTheActiveWindow)
 {
     wm::Window *window = makeWindow(base::Rect(100, 100, 300, 200));

@@ -89,7 +89,7 @@ private:
     bool m_disableWhileTyping = true;
     bool m_tapToClick = false;
     bool m_tapDragging = false;
-    bool m_naturalScroll = true;
+    bool m_naturalScroll = false;
     double m_pointerAcceleration = 0;
     double m_scrollSpeed = kDefaultScrollSpeed;
     bool m_secondaryClickConfigurable = false;

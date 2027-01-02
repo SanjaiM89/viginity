@@ -28,7 +28,7 @@ TEST(TouchpadSettings, DefaultsFollowChromiumAndLibinput)
     EXPECT_TRUE(settings.disableWhileTyping());
     EXPECT_FALSE(settings.tapToClick());
     EXPECT_FALSE(settings.tapDragging());
-    EXPECT_TRUE(settings.naturalScroll());
+    EXPECT_FALSE(settings.naturalScroll());
     EXPECT_DOUBLE_EQ(settings.pointerAcceleration(), 0);
     EXPECT_DOUBLE_EQ(settings.scrollSpeed(), TouchpadSettings::kDefaultScrollSpeed);
     EXPECT_TRUE(settings.twoFingerSecondaryClick());
@@ -50,7 +50,7 @@ TEST(TouchpadSettings, PersistsWithoutDevicesAndNotifiesOnlyOnChanges)
         settings.setDisableWhileTyping(false);
         settings.setTapToClick(true);
         settings.setTapDragging(true);
-        settings.setNaturalScroll(false);
+        settings.setNaturalScroll(true);
         settings.setPointerAcceleration(0.4);
         settings.setScrollSpeed(0.75);
         settings.setTwoFingerSecondaryClick(false);
@@ -77,7 +77,7 @@ TEST(TouchpadSettings, PersistsWithoutDevicesAndNotifiesOnlyOnChanges)
     EXPECT_FALSE(restored.disableWhileTyping());
     EXPECT_TRUE(restored.tapToClick());
     EXPECT_TRUE(restored.tapDragging());
-    EXPECT_FALSE(restored.naturalScroll());
+    EXPECT_TRUE(restored.naturalScroll());
     EXPECT_DOUBLE_EQ(restored.pointerAcceleration(), 0.4);
     EXPECT_DOUBLE_EQ(restored.scrollSpeed(), 0.75);
     EXPECT_FALSE(restored.twoFingerSecondaryClick());
@@ -137,7 +137,7 @@ TEST(TouchpadSettings, DBusPropertiesMethodsAndServiceRestart)
         invoke("setDisableWhileTyping", false);
         invoke("setTapToClick", true);
         invoke("setTapDragging", true);
-        invoke("setNaturalScroll", false);
+        invoke("setNaturalScroll", true);
         invoke("setPointerAcceleration", -0.6);
         invoke("setScrollSpeed", 1.25);
         invoke("setTwoFingerSecondaryClick", false);
@@ -146,7 +146,7 @@ TEST(TouchpadSettings, DBusPropertiesMethodsAndServiceRestart)
         EXPECT_EQ(proxy.property<bool>("disableWhileTyping"), false);
         EXPECT_EQ(proxy.property<bool>("tapToClick"), true);
         EXPECT_EQ(proxy.property<bool>("tapDragging"), true);
-        EXPECT_EQ(proxy.property<bool>("naturalScroll"), false);
+        EXPECT_EQ(proxy.property<bool>("naturalScroll"), true);
         EXPECT_EQ(proxy.property<double>("pointerAcceleration"), -0.6);
         EXPECT_EQ(proxy.property<double>("scrollSpeed"), 1.25);
         EXPECT_EQ(proxy.property<bool>("twoFingerSecondaryClick"), false);
