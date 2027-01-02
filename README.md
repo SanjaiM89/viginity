@@ -40,11 +40,15 @@ Fresh boot of the 0.0.1 live ISO in QEMU:
 
 | | |
 |---|---|
-| ![Fresh boot of the 0.0.1 ISO (UEFI)](docs/screenshots/desktop.jpg) | ![The installer's welcome page (UEFI)](docs/screenshots/installer.jpg) |
-| Fresh boot of the 0.0.1 ISO in QEMU (UEFI) | `viginity-installer`'s welcome page (UEFI) |
+| ![Fresh boot of the 0.0.1 ISO (BIOS)](docs/screenshots/desktop.jpg) | ![The installer's welcome page (UEFI)](docs/screenshots/installer.jpg) |
+| Fresh boot of the 0.0.1 ISO in QEMU (BIOS) | `viginity-installer`'s welcome page (UEFI) |
+| ![Spotlight searching for Terminal](docs/screenshots/spotlight.jpg) | ![The Dynamic Island notification pill expanded](docs/screenshots/dynamic-island.jpg) |
+| Spotlight, opened with a tap of Command (Super in the PC convention) | The Dynamic Island notification pill expanded |
+| ![The calendar and live clock popup](docs/screenshots/calendar.jpg) | ![The top bar revealed over a fullscreen terminal](docs/screenshots/fullscreen.jpg) |
+| The clock's calendar and live clock popup | The top bar revealed at the top edge in fullscreen |
 | ![fastfetch in the terminal (UEFI)](docs/screenshots/fastfetch.jpg) | ![Settings About (UEFI)](docs/screenshots/settings-about.jpg) |
 | `fastfetch` in viginity-terminal (UEFI) | Settings → About (UEFI) |
-| ![Fresh boot of the 0.0.1 ISO (BIOS)](docs/screenshots/desktop-bios.jpg) | ![BIOS boot menu](docs/screenshots/bios-menu.png) |
+| ![Fresh boot of the 0.0.1 ISO (BIOS), with the installer](docs/screenshots/desktop-bios.jpg) | ![BIOS boot menu](docs/screenshots/bios-menu.png) |
 | Fresh boot of the 0.0.1 ISO in QEMU (BIOS), with the installer welcome page | BIOS boot menu |
 | ![GRUB menu (UEFI)](docs/screenshots/grub-menu.png) | ![Boot splash (BIOS)](docs/screenshots/boot-splash.png) |
 | GRUB menu of the ISO (UEFI) | Plymouth boot splash (BIOS) |
