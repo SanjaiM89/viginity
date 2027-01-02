@@ -3,6 +3,8 @@
 
 #include "terminalsettings.h"
 
+#include <algorithm>
+
 #include "base/paths.h"
 #include "base/settings.h"
 
@@ -19,8 +21,12 @@ TerminalSettings::TerminalSettings(const std::string& path)
     m_colorScheme = m_settings->stringValue("colorScheme", m_colorScheme);
     if (m_colorScheme.empty())
         m_colorScheme = "TokyoNight";
-    m_opacity = m_settings->doubleValue("opacity", m_opacity);
-    m_blur = m_settings->boolValue("blur", m_blur);
+    const double opacity = m_settings->doubleValue("opacity", m_opacity);
+    m_opacity = std::clamp(opacity, kMinimumOpacity, 1.0);
+    if (m_opacity != opacity) {
+        m_settings->setValue("opacity", m_opacity);
+        m_settings->sync();
+    }
 }
 
 TerminalSettings::~TerminalSettings() = default;
@@ -50,8 +56,6 @@ void TerminalSettings::save(const std::string& key)
         m_settings->setValue(key, m_colorScheme);
     else if (key == "opacity")
         m_settings->setValue(key, m_opacity);
-    else if (key == "blur")
-        m_settings->setValue(key, m_blur);
     m_settings->sync();
     changed();
 }
@@ -122,16 +126,9 @@ void TerminalSettings::setColorScheme(const std::string& scheme)
 
 void TerminalSettings::setOpacity(double opacity)
 {
+    opacity = std::clamp(opacity, kMinimumOpacity, 1.0);
     if (opacity == m_opacity)
         return;
     m_opacity = opacity;
     save("opacity");
-}
-
-void TerminalSettings::setBlur(bool blur)
-{
-    if (blur == m_blur)
-        return;
-    m_blur = blur;
-    save("blur");
 }

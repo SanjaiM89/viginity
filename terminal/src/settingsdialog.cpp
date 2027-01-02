@@ -303,16 +303,15 @@ public:
         blinking->onToggled = [&settings](bool checked) { settings.setBlinkingCursor(checked); };
 
         Card* window2 = addCard();
-        SettingRow* opacityRow = window2->addRow(tr("Opacity"));
+        SettingRow* opacityRow = window2->addRow(tr("Opacity"), true);
         opacity = opacityRow->addControl<Slider>();
+        opacity->setName("settings:opacity");
         opacityRow->setControlWidth(opacity, 160);
-        opacity->setRange(0.1, 1.0);
+        opacity->setRange(TerminalSettings::kMinimumOpacity, 1.0);
         opacity->setStepSize(0.05);
         opacity->onMoved = [&settings](double value) { settings.setOpacity(value); };
         opacityValue = addValueLabel(opacityRow);
-
-        blur = window2->addRow(tr("Window Blur"), true)->addControl<Switch>();
-        blur->onToggled = [&settings](bool checked) { settings.setBlur(checked); };
+        opacityValue->setName("settings:opacity-value");
 
         Card* behaviour = addCard();
         // In the order of the cursorShape values.
@@ -360,7 +359,6 @@ public:
         // TRANSLATORS: a percentage, such as "80%".
         opacityValue->setText(format(tr("{percent}%"),
                                      {{"percent", std::to_string(int(std::lround(settings.opacity() * 100)))}}));
-        blur->setChecked(settings.blur());
         cursorShape->setCurrentIndex(settings.cursorShape());
         const auto lines = std::find(kScrollbackLines.begin(), kScrollbackLines.end(), settings.scrollbackLines());
         scrollback->setCurrentIndex(lines == kScrollbackLines.end() ? 0 : int(lines - kScrollbackLines.begin()));
@@ -385,7 +383,6 @@ public:
     Switch* blinking;
     Slider* opacity;
     ValueLabel* opacityValue;
-    Switch* blur;
     RowComboBox* cursorShape;
     RowComboBox* scrollback;
     Switch* visualBell;

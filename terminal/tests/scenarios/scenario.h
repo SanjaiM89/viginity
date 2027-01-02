@@ -39,6 +39,8 @@ public:
 
     const std::string& directory() const { return m_directory.path(); }
 
+    TerminalSettings& settings() { return m_settings; }
+
     // /bin/sh in the scenario's directory.
     TerminalWindow::Options shell() const
     {

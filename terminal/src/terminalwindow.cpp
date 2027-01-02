@@ -479,12 +479,14 @@ void TerminalWindow::retranslate()
 
 void TerminalWindow::updateBackground()
 {
+    // The background is always the scheme's colour over a blurred backdrop,
+    // never a plain see-through fill.
     m_window->setBackgroundColor(m_terminalBackground.withAlpha(m_settings.opacity()));
     const SizeF size = m_window->size();
-    if (m_settings.blur())
-        m_window->setBackgroundBlur({0, 0, size.width, size.height}, Theme::current().windowRadius);
-    else
-        m_window->setBackgroundBlur({}, 0);
+    // Fullscreen has square corners; every other state is rounded by the
+    // compositor with the window radius.
+    const double radius = m_window->states().fullScreen ? 0 : Theme::current().windowRadius;
+    m_window->setBackgroundBlur({0, 0, size.width, size.height}, radius);
 }
 
 void TerminalWindow::updateTitle()

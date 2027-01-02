@@ -22,6 +22,11 @@ public:
 
     static std::string defaultPath();
 
+    // The background is a blurred, translucent tint; it never goes below this
+    // share of the scheme's background, so it cannot turn fully transparent.
+    static constexpr double kMinimumOpacity = 0.6;
+    static constexpr double kDefaultOpacity = 0.85;
+
     int fontPointSize() const { return m_fontPointSize; }
     const std::string& fontName() const { return m_fontName; }
     bool blinkingCursor() const { return m_blinkingCursor; }
@@ -35,7 +40,6 @@ public:
     // existed reads as TokyoNight.
     const std::string& colorScheme() const { return m_colorScheme; }
     double opacity() const { return m_opacity; }
-    bool blur() const { return m_blur; }
 
     void setFontPointSize(int size);
     void setFontName(const std::string& name);
@@ -46,7 +50,6 @@ public:
     void setConfirmMultilinePaste(bool confirm);
     void setColorScheme(const std::string& scheme);
     void setOpacity(double opacity);
-    void setBlur(bool blur);
 
     // After any setting changed.
     viginity::base::Signal<> changed;
@@ -63,6 +66,5 @@ private:
     bool m_visualBell = false;
     bool m_confirmMultilinePaste = true;
     std::string m_colorScheme = "TokyoNight";
-    double m_opacity = 0.85;
-    bool m_blur = true;
+    double m_opacity = kDefaultOpacity;
 };

@@ -28,6 +28,7 @@ set(TERMINAL_WINDOW_SOURCES
 
 add_executable(terminal-scenario-tests
     scenarios/main.cpp
+    scenarios/appearance_test.cpp
     scenarios/input_test.cpp
     scenarios/interaction_test.cpp
     scenarios/menu_test.cpp
