@@ -17,7 +17,7 @@ struct FakeMouse
 {
     std::mutex mutex;
     bool leftHanded = false;
-    bool naturalScroll = true;
+    bool naturalScroll = false;
     bool acceleration = true;
     double pointerAcceleration = 0;
     // On the service thread only.

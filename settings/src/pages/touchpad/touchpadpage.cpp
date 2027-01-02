@@ -104,7 +104,7 @@ private:
         m_tapDragging->setChecked(m_touchpad.boolValue("tapDragging", false));
         m_secondaryClick->setVisible(m_touchpad.boolValue("secondaryClickConfigurable", false));
         m_secondaryClick->control()->setCurrentIndex(m_touchpad.boolValue("twoFingerSecondaryClick", true) ? 0 : 1);
-        m_naturalScroll->setChecked(m_touchpad.boolValue("naturalScroll", true));
+        m_naturalScroll->setChecked(m_touchpad.boolValue("naturalScroll", false));
         m_pointerSpeed->setValue(
                 std::round((m_touchpad.doubleValue("pointerAcceleration", 0) + 1) * kPointerSteps / 2));
         // The compositor's default: content under the fingers at 150%.

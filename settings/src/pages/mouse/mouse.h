@@ -27,7 +27,7 @@ public:
     bool acceleration() const { return m_service.boolValue("acceleration", true); }
     void setAcceleration(bool enabled) { m_service.call("setAcceleration", enabled); }
 
-    bool naturalScroll() const { return m_service.boolValue("naturalScroll", true); }
+    bool naturalScroll() const { return m_service.boolValue("naturalScroll", false); }
     void setNaturalScroll(bool enabled) { m_service.call("setNaturalScroll", enabled); }
 
     // libinput's pointer speed, -1 to 1.

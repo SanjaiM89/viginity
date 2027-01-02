@@ -34,7 +34,7 @@ inline std::shared_ptr<void> serveTouchpad(viginity::base::dbus::Connection& bus
         return fake.tapToClick;
     });
     object->addProperty("tapDragging", [] { return false; });
-    object->addProperty("naturalScroll", [] { return true; });
+    object->addProperty("naturalScroll", [] { return false; });
     object->addProperty("pointerAcceleration", [&fake] {
         std::lock_guard guard(fake.mutex);
         return fake.pointerAcceleration;
