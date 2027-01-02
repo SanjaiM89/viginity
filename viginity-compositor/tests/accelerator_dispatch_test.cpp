@@ -73,7 +73,7 @@ TEST_F(AcceleratorTest, AltSpaceAlsoOpensTheLauncher)
     EXPECT_EQ(2, delegate.appListToggles);
 }
 
-TEST_F(AcceleratorTest, CommandSpaceAndATapOfCommandOpenTheLauncherUnderTheCommandConvention)
+TEST_F(AcceleratorTest, ATapOfCommandOpensTheLauncherUnderTheCommandConvention)
 {
     seat.setShortcutConvention(input::ShortcutConvention::Command);
     configuration->setConvention(input::ShortcutConvention::Command);
@@ -81,19 +81,17 @@ TEST_F(AcceleratorTest, CommandSpaceAndATapOfCommandOpenTheLauncherUnderTheComma
     manager.activation()->activate(window);
 
     // Command is the key next to the space bar: Alt on a PC keyboard.
-    chord({KEY_LEFTALT}, KEY_SPACE);
-    EXPECT_EQ(1, delegate.appListToggles);
     tap(KEY_LEFTALT);
-    EXPECT_EQ(2, delegate.appListToggles);
+    EXPECT_EQ(1, delegate.appListToggles);
 
     // On an Apple keyboard, Command is Meta.
     input.onKey(at(++time), KEY_LEFTMETA, true, input::KeyboardModifierLayout::Apple);
     input.onKey(at(++time), KEY_LEFTMETA, false, input::KeyboardModifierLayout::Apple);
-    EXPECT_EQ(3, delegate.appListToggles);
-    input.onKey(at(++time), KEY_LEFTMETA, true, input::KeyboardModifierLayout::Apple);
-    tap(KEY_SPACE);
-    input.onKey(at(++time), KEY_LEFTMETA, false, input::KeyboardModifierLayout::Apple);
-    EXPECT_EQ(4, delegate.appListToggles);
+    EXPECT_EQ(2, delegate.appListToggles);
+
+    // A Command chord does not toggle it.
+    chord({KEY_LEFTALT}, KEY_SPACE);
+    EXPECT_EQ(2, delegate.appListToggles);
 }
 
 TEST_F(AcceleratorTest, WindowActionsApplyToTheActiveWindow)
