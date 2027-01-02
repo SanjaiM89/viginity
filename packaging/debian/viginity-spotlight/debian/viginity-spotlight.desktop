@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Viginity Spotlight
+Comment=Search apps, files and settings
+Exec=viginity-spotlight
+TryExec=viginity-spotlight
+Icon=viginity-spotlight
+Terminal=false
+Categories=Utility;System;
+Keywords=spotlight;search;launcher;find;
+StartupNotify=false

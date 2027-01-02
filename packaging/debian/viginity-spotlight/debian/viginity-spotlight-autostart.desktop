@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Viginity Spotlight
+Exec=viginity-spotlight --hidden
+TryExec=viginity-spotlight
+Icon=viginity-spotlight
+OnlyShowIn=Viginity;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

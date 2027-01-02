@@ -1,0 +1,27 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	true
+
+override_dh_auto_build:
+	sh debian/ensure-rust.sh build --release --locked
+
+override_dh_auto_test:
+	true
+
+override_dh_auto_install:
+	install -Dm755 target/release/viginity-spotlight \
+		debian/viginity-spotlight/usr/bin/viginity-spotlight
+	install -Dm755 target/release/spotlight-daemon \
+		debian/viginity-spotlight/usr/bin/spotlight-daemon
+	install -Dm644 debian/viginity-spotlight.desktop \
+		debian/viginity-spotlight/usr/share/applications/viginity-spotlight.desktop
+	install -Dm644 debian/viginity-spotlight-autostart.desktop \
+		debian/viginity-spotlight/etc/xdg/autostart/viginity-spotlight.desktop
+	install -Dm644 debian/org.viginity.Spotlight.service \
+		debian/viginity-spotlight/usr/share/dbus-1/services/org.viginity.Spotlight.service
+	install -Dm644 debian/viginity-spotlight.svg \
+		debian/viginity-spotlight/usr/share/icons/hicolor/scalable/apps/viginity-spotlight.svg

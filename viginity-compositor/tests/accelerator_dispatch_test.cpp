@@ -43,19 +43,34 @@ TEST_F(AcceleratorTest, CustomShortcutRunsItsCommandUntilRemoved)
     const auto slot = configuration->setCustomCommand(std::nullopt, "Launcher", "launcher --toggle");
     ASSERT_TRUE(slot);
     ASSERT_EQ(AcceleratorConfigResult::Success,
-              configuration->addUserAccelerator(*slot, Accelerator(XKB_KEY_space, AltDown)));
-    chord({KEY_LEFTALT}, KEY_SPACE);
+              configuration->addUserAccelerator(*slot,
+                                                Accelerator(XKB_KEY_space, AltDown | ShiftDown)));
+    chord({KEY_LEFTALT, KEY_LEFTSHIFT}, KEY_SPACE);
     EXPECT_EQ(std::vector<std::string> {"launcher --toggle"}, delegate.commands);
     EXPECT_TRUE(std::find(keyboardDelegate->keys.begin(), keyboardDelegate->keys.end(),
                           std::pair<uint32_t, bool>(KEY_SPACE, true))
                 == keyboardDelegate->keys.end());
 
     ASSERT_TRUE(configuration->removeCustomCommand(*slot));
-    chord({KEY_LEFTALT}, KEY_SPACE);
+    chord({KEY_LEFTALT, KEY_LEFTSHIFT}, KEY_SPACE);
     EXPECT_EQ(1u, delegate.commands.size());
     EXPECT_TRUE(std::find(keyboardDelegate->keys.begin(), keyboardDelegate->keys.end(),
                           std::pair<uint32_t, bool>(KEY_SPACE, true))
                 != keyboardDelegate->keys.end());
+}
+
+TEST_F(AcceleratorTest, AltSpaceAlsoOpensTheLauncher)
+{
+    wm::Window *window = makeWindow(base::Rect(100, 100, 300, 200));
+    manager.activation()->activate(window);
+
+    chord({KEY_LEFTALT}, KEY_SPACE);
+    EXPECT_EQ(1, delegate.appListToggles);
+    chord({KEY_LEFTALT}, KEY_SPACE);
+    EXPECT_EQ(2, delegate.appListToggles);
+
+    chord({KEY_LEFTALT}, KEY_L);
+    EXPECT_EQ(2, delegate.appListToggles);
 }
 
 TEST_F(AcceleratorTest, WindowActionsApplyToTheActiveWindow)

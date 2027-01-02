@@ -36,7 +36,7 @@ void DBusAcceleratorDelegate::toggleAppList()
         launchpadToggle();
         return;
     }
-    call("org.viginity.Spotlite", "/Launcher", "toggle");
+    call("org.viginity.Spotlight", "/Spotlight", "Toggle");
 }
 
 void DBusAcceleratorDelegate::takeScreenshot(bool toClipboard)

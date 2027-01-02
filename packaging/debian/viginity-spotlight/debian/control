@@ -1,0 +1,33 @@
+Source: viginity-spotlight
+Section: x11
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: ca-certificates,
+               curl,
+               debhelper-compat (= 13),
+               libatk1.0-dev,
+               libdbus-1-dev,
+               libfontconfig1-dev,
+               libwayland-dev,
+               libx11-dev,
+               libxcb1-dev,
+               libxi-dev,
+               libxkbcommon-dev,
+               libxrandr-dev,
+               libxxf86vm-dev,
+               pkg-config
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/SanjaiM89/viginity
+
+Package: viginity-spotlight
+Architecture: any
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         xwayland
+Recommends: viginity-compositor
+Description: Viginity Spotlight search launcher
+ Spotlight for the Viginity desktop: a keyboard-first search window over
+ applications, files and settings. It starts hidden at login, owns
+ org.viginity.Spotlight on the session bus, and opens with the Super key or
+ Alt+Space.

@@ -16,7 +16,7 @@ class AcceleratorDelegate
 public:
     virtual ~AcceleratorDelegate() = default;
 
-    // org.viginity.Spotlite.toggle.
+    // org.viginity.Spotlight.Toggle.
     virtual void toggleAppList() = 0;
 
     // org.viginity.Screenshot.

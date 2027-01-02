@@ -1797,10 +1797,21 @@ TEST_F(AcceleratorTest, ServiceListsActionsWithTheirDefaultsOverTheBus)
         }
         if (action["name"].toString() == "toggle-app-list") {
             const base::json::Value &defaults = action["defaults"];
-            ASSERT_EQ(1u, defaults.size());
-            const base::json::Value &tap = defaults[0];
-            EXPECT_EQ(XKB_KEY_Super_L, tap["keysym"].toInt());
-            EXPECT_EQ("released", tap["keyState"].toString());
+            ASSERT_EQ(2u, defaults.size());
+            bool sawMetaTap = false;
+            bool sawAltSpace = false;
+            for (const base::json::Value &entry : defaults.toArray()) {
+                if (entry["keysym"].toInt() == XKB_KEY_Super_L) {
+                    EXPECT_EQ("released", entry["keyState"].toString());
+                    sawMetaTap = true;
+                } else if (entry["keysym"].toInt() == XKB_KEY_space) {
+                    EXPECT_EQ(static_cast<int>(AltDown), entry["modifiers"].toInt());
+                    EXPECT_EQ("pressed", entry["keyState"].toString());
+                    sawAltSpace = true;
+                }
+            }
+            EXPECT_TRUE(sawMetaTap);
+            EXPECT_TRUE(sawAltSpace);
             continue;
         }
         if (action["name"].toString() != "toggle-maximized")

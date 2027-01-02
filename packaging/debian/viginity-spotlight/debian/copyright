@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: viginity-spotlight
+Source: https://github.com/SanjaiM89/viginity
+
+Files: *
+Copyright: 2026 Cutefish Spotlight Contributors
+License: MIT
+ The Spotlight search launcher is written in Rust with egui/eframe and keeps
+ its notices in the crate sources and LICENSE.
