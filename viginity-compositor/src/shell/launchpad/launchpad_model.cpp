@@ -523,7 +523,7 @@ void LaunchpadModel::sendToDesktop(const std::string &key)
     fileThread().post([source = entry->path] {
         const std::string desktop = base::paths::userDirectory(base::paths::UserDirectory::Desktop);
         const std::string target = desktop + '/' + std::filesystem::path(source).filename().string();
-        (void)symlink(source.c_str(), target.c_str());
+        (void)!::symlink(source.c_str(), target.c_str());
     });
 }
 
