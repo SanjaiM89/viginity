@@ -155,6 +155,12 @@ else
         --mirror-chroot-security "https://os.lazyconverter.space/debian-security/" \
         --mirror-binary-security "https://os.lazyconverter.space/debian-security/" \
         --mirror-debian-installer "https://os.lazyconverter.space/debian/" \
+        --parent-mirror-bootstrap "https://os.lazyconverter.space/debian/" \
+        --parent-mirror-chroot "https://os.lazyconverter.space/debian/" \
+        --parent-mirror-binary "https://os.lazyconverter.space/debian/" \
+        --parent-mirror-chroot-security "https://os.lazyconverter.space/debian-security/" \
+        --parent-mirror-binary-security "https://os.lazyconverter.space/debian-security/" \
+        --parent-mirror-debian-installer "https://os.lazyconverter.space/debian/" \
         --apt-recommends false \
         --debootstrap-options "--include=ca-certificates" \
         --iso-application "Viginity 0.0.1" \
