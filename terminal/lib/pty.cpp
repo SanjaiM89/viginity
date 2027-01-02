@@ -157,7 +157,7 @@ bool Pty::start(const Options& options)
             ::signal(signal, SIG_DFL);
 
         if (!directory.empty() && ::chdir(directory.c_str()) != 0)
-            static_cast<void>(::chdir("/"));
+            (void)!::chdir("/");
         ::execve(program.c_str(), argv.data(), envp.data());
         ::_exit(127);
     }
