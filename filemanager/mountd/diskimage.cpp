@@ -31,8 +31,6 @@ static constexpr uint32_t kChunkEnd = 0xFFFFFFFF;
 
 static constexpr uint64_t kSector = 512;
 static constexpr size_t kTrailerSize = 512;
-// Images made by the platform's tools use chunks of 1 MiB at most; a larger one is damage.
-static constexpr uint64_t kMaxChunk = 64 * 1024 * 1024;
 static constexpr size_t kMaxTable = 64 * 1024 * 1024;
 
 static uint16_t be16(const uint8_t *p)
@@ -403,7 +401,8 @@ const std::vector<uint8_t> *DiskImage::chunkData(size_t index)
         return nullptr;
 
     std::vector<uint8_t> *result = output.get();
-    m_cache.insert(index, std::move(output), outSize);
+    if (!m_cache.insert(index, std::move(output), outSize))
+        return nullptr;
     return result;
 }
 

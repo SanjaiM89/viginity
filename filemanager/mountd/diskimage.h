@@ -64,11 +64,15 @@ private:
     bool readFile(uint64_t offset, void *buffer, size_t size);
     bool probe(uint64_t offset, uint64_t size, std::vector<Volume> *volumes);
 
+    // Images made by the platform's tools use chunks of 1 MiB at most; a larger one is damage.
+    // A decoded chunk is cached whole, so the cache holds one of the largest allowed.
+    static constexpr uint64_t kMaxChunk = 64 * 1024 * 1024;
+
     int m_fd = -1;
     uint64_t m_fileSize = 0;
     uint64_t m_size = 0;
     // Sorted by start, covering the disk without gaps.
     std::vector<Chunk> m_chunks;
-    viginity::base::LruCache<size_t, std::vector<uint8_t>> m_cache {16 * 1024 * 1024};
+    viginity::base::LruCache<size_t, std::vector<uint8_t>> m_cache {size_t(kMaxChunk)};
     std::vector<uint8_t> m_lzfseScratch;
 };

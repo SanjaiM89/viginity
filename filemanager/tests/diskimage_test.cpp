@@ -488,6 +488,23 @@ TEST_F(DiskImageTest, ReadsEmptyChunksLargerThanDecodedOnes)
     EXPECT_EQ(backend.volumeName(), "Fixture Disk");
 }
 
+TEST_F(DiskImageTest, ReadsDecodedChunkLargerThanTheCache)
+{
+    // A decoded chunk of 17 MiB is within the format's limit, more than the cache used to hold.
+    Bytes disk(17 * 1024 * 1024, 0);
+    for (size_t at = 0; at < disk.size(); at += kBlock)
+        disk[at] = uint8_t(at / kBlock);
+    const std::string path = write("large-chunk.dmg", udif(disk, Zlib, disk.size() / kSector));
+
+    DiskImage image;
+    std::string message;
+    ASSERT_TRUE(image.open(path, &message)) << message;
+    EXPECT_EQ(image.size(), disk.size());
+    Bytes whole(disk.size());
+    ASSERT_TRUE(image.read(0, whole.data(), whole.size()));
+    EXPECT_TRUE(whole == disk);
+}
+
 TEST_F(DiskImageTest, FindsTheVolumeInEveryLayout)
 {
     const struct
