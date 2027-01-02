@@ -43,3 +43,6 @@ config/preseed/
 config/rootfs/
 config/source
 binary.modified_timestamps
+
+# live-build lock file
+/.lock
