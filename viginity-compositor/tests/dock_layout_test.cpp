@@ -255,7 +255,7 @@ INSTANTIATE_TEST_SUITE_P(PointerConstraints, FullscreenPointerConstraintDockTest
         testing::Values(input::PointerConstraintDelegate::Kind::Confine,
                         input::PointerConstraintDelegate::Kind::Lock));
 
-TEST_F(DockLayoutTest, PanelOnlyGivesWayToFullscreen)
+TEST_F(DockLayoutTest, TopBarGivesWayToFullscreen)
 {
     Window *panel = makeWindow(base::Rect(0, 0, 1000, 30));
     panel->setRole(WindowRole::Panel);
@@ -264,9 +264,6 @@ TEST_F(DockLayoutTest, PanelOnlyGivesWayToFullscreen)
     window->activate();
     EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
     EXPECT_FALSE(isShown());
-
-    window->maximize();
-    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
 
     window->setFullscreen(true);
     EXPECT_EQ(DockVisibilityState::AutoHide, layout.visibilityState(panel));
@@ -295,6 +292,78 @@ TEST_F(DockLayoutTest, PanelOnlyGivesWayToFullscreen)
 
     window->setFullscreen(false);
     EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
+}
+
+TEST_F(DockLayoutTest, TopBarHidesForMaximizedWindowsAndRevealsAtTheTopEdge)
+{
+    Window *panel = makeWindow(base::Rect(0, 0, 1000, 30));
+    panel->setRole(WindowRole::Panel);
+    Window *window = makeWindow(base::Rect(100, 100, 300, 200));
+    window->activate();
+    moveTo(base::PointF(500, 400));
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+    std::vector<std::pair<int, int>> reveals;
+    base::Subscription watch = manager.fullscreenRevealChanged.connect(
+            [&](Window *revealed, int offset, int duration) {
+        if (revealed == window)
+            reveals.emplace_back(offset, duration);
+    });
+
+    window->maximize();
+    EXPECT_EQ(WorkspaceState::Maximized, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(DockVisibilityState::AutoHide, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Hidden, layout.autoHideState(panel));
+    EXPECT_TRUE(layout.isSliding(panel));
+    finishSlide();
+    EXPECT_TRUE(panel->isPresentationHidden());
+    EXPECT_EQ(base::Point(0, -30), panel->presentationOffset());
+    EXPECT_TRUE(panel->node()->isEventTargetingBlocked());
+    // The maximized window keeps the whole output and is not pushed by the bar.
+    EXPECT_EQ(base::Point(), window->presentationOffset());
+
+    // The pointer at the top edge brings the bar back after the delay.
+    moveTo(base::PointF(500, 2));
+    EXPECT_EQ(DockAutoHideState::Hidden, layout.autoHideState(panel));
+    waitForReveal();
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+    finishSlide();
+    EXPECT_EQ(base::Point(), panel->presentationOffset());
+    EXPECT_FALSE(panel->node()->isEventTargetingBlocked());
+
+    // Moving off the bar hides it again.
+    moveTo(base::PointF(500, 400));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+    waitForReveal();
+    EXPECT_EQ(DockAutoHideState::Hidden, layout.autoHideState(panel));
+    finishSlide();
+    EXPECT_TRUE(panel->isPresentationHidden());
+    EXPECT_TRUE(reveals.empty());
+
+    // Restoring the window brings the bar back for good.
+    window->restore();
+    EXPECT_EQ(WorkspaceState::Default, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+    EXPECT_TRUE(reveals.empty());
+}
+
+TEST_F(DockLayoutTest, MaximizedTopBarLeavesTheDockAndOtherPanelsAlone)
+{
+    Window *panel = makeWindow(base::Rect(0, 0, 1000, 30));
+    panel->setRole(WindowRole::Panel);
+    Window *banner = makeWindow(base::Rect(600, 0, 400, 88));
+    banner->setRole(WindowRole::Panel);
+    moveTo(base::PointF(500, 400));
+    Window *window = makeWindow(base::Rect(100, 100, 300, 200));
+    window->activate();
+
+    window->maximize();
+    EXPECT_EQ(DockVisibilityState::AutoHide, layout.visibilityState(panel));
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(dock));
+    EXPECT_TRUE(isShown());
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(banner));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(banner));
 }
 
 TEST_F(DockLayoutTest, DocksAndPanelsSlideInFromTheirEdgeAsTheyMap)
@@ -958,6 +1027,35 @@ TEST_F(MultiOutputDockLayoutTest, FullscreenOnAnotherOutputLeavesTheTopBarAlone)
     // Leaving fullscreen on the primary output restores the bar.
     primary->setFullscreen(false);
     EXPECT_EQ(WorkspaceState::Fullscreen, layout.workspaceStateFor(kSecondary));
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+}
+
+TEST_F(MultiOutputDockLayoutTest, MaximizedOnAnotherOutputLeavesTheTopBarAlone)
+{
+    Window *panel = makeWindow(base::Rect(0, 0, 1000, 30));
+    panel->setRole(WindowRole::Panel);
+    moveTo(base::PointF(500, 400));
+    layout.update();
+    ASSERT_EQ(WorkspaceState::Default, layout.workspaceStateFor(kOutput));
+    ASSERT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+
+    Window *other = makeWindow(base::Rect(1100, 100, 300, 200));
+    other->activate();
+    other->maximize();
+    EXPECT_EQ(WorkspaceState::Maximized, layout.workspaceStateFor(kSecondary));
+    EXPECT_EQ(WorkspaceState::Default, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
+
+    Window *primary = makeWindow(base::Rect(100, 100, 300, 200));
+    primary->activate();
+    primary->maximize();
+    EXPECT_EQ(WorkspaceState::Maximized, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(DockVisibilityState::AutoHide, layout.visibilityState(panel));
+    EXPECT_EQ(DockAutoHideState::Hidden, layout.autoHideState(panel));
+
+    primary->restore();
     EXPECT_EQ(DockVisibilityState::Visible, layout.visibilityState(panel));
     EXPECT_EQ(DockAutoHideState::Shown, layout.autoHideState(panel));
 }

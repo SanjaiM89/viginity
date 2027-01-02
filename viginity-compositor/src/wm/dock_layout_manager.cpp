@@ -288,8 +288,14 @@ DockVisibilityState DockLayoutManager::computeVisibility(const Window *dock,
     const WorkspaceState workspace = workspaceStateFor(output);
     if (isAwayForSession() || workspace == WorkspaceState::Fullscreen)
         return DockVisibilityState::AutoHide;
-    if (dock->role() == WindowRole::Panel)
+    if (dock->role() == WindowRole::Panel) {
+        // A maximized window fills the workspace under the top bar, which
+        // slides away like it does for a fullscreen window and comes back
+        // from the top edge.
+        if (workspace == WorkspaceState::Maximized && isTopBar(dock, output))
+            return DockVisibilityState::AutoHide;
         return DockVisibilityState::Visible;
+    }
     switch (m_behavior) {
     case DockAutoHideBehavior::Never:
         return DockVisibilityState::Visible;
@@ -451,10 +457,15 @@ void DockLayoutManager::applyAutoHideState(Window *dock, Dock &entry, DockAutoHi
     present(dock, entry);
 }
 
+bool DockLayoutManager::isTopBar(const Window *dock, const base::Rect &output) const
+{
+    return dock->role() == WindowRole::Panel && edgeFor(dock->bounds(), output) == ScreenEdge::Top
+            && dock->bounds().width() >= output.width();
+}
+
 bool DockLayoutManager::isTopBar(const Window *dock, const Dock &entry, const base::Rect &output) const
 {
-    return dock->role() == WindowRole::Panel && entry.edge == ScreenEdge::Top
-            && dock->bounds().width() >= output.width();
+    return entry.edge == ScreenEdge::Top && isTopBar(dock, output);
 }
 
 void DockLayoutManager::updateReveal(Window *dock, Dock &entry)

@@ -914,6 +914,56 @@ TEST_F(MenuBarViewTest, TopBarHidesInFullscreenAndComesBackAtTheTopEdge)
     EXPECT_EQ(wm::DockAutoHideState::Shown, layout.autoHideState(barWindow));
 }
 
+TEST_F(MenuBarViewTest, TopBarHidesForMaximizedWindowsAndTheWindowFillsTheOutput)
+{
+    move(500, 400);
+    wm::DockLayoutManager layout {&manager};
+    layout.update();
+    layout.advance(1000);
+    layout.advance(1000 + wm::DockLayoutManager::kSlideDurationMs);
+    wm::Window *barWindow = bar->window()->wmWindow();
+    ASSERT_NE(nullptr, barWindow);
+    ASSERT_EQ(base::Rect(0, 32, 1440, 928), shell->workArea(*shell->output({})));
+
+    auto pool = testsupport::makePool(kOutput.width() * kOutput.height() * 4);
+    auto surface = compositor.createSurface();
+    auto buffer = pool->createBuffer(kOutput.size(), 0, kOutput.width() * 4, render::PixelFormat::Bgrx8888, nullptr);
+    surface->attach(buffer, {});
+    surface->damage(base::Rect(base::Point(), kOutput.size()));
+    surface->commit();
+    compositor.updateTextures(renderer);
+    wm::Window *window = manager.createWindow(surface.get(), {.requestedSize = kOutput.size()});
+    window->setBounds(base::Rect(100, 100, 600, 400));
+    window->activate();
+    window->maximize();
+    EXPECT_EQ(wm::WorkspaceState::Maximized, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(base::Rect(0, 0, 1440, 960), window->bounds());
+    EXPECT_EQ(wm::DockVisibilityState::AutoHide, layout.visibilityState(barWindow));
+    EXPECT_EQ(wm::DockAutoHideState::Hidden, layout.autoHideState(barWindow));
+    layout.advance(2000);
+    layout.advance(2000 + wm::DockLayoutManager::kSlideDurationMs);
+    EXPECT_EQ(base::Point(0, -shell::MenuBarWindow::kHeight), barWindow->presentationOffset());
+    EXPECT_TRUE(barWindow->isPresentationHidden());
+
+    manager.onPointerMotion(at(time += 20), base::PointF(500, 2));
+    test::runFor(std::chrono::milliseconds(wm::DockLayoutManager::kAutoHideDelayMs + 20));
+    EXPECT_EQ(wm::DockAutoHideState::Shown, layout.autoHideState(barWindow));
+    layout.advance(3000);
+    layout.advance(3000 + wm::DockLayoutManager::kSlideDurationMs);
+    EXPECT_EQ(base::Point(), barWindow->presentationOffset());
+    EXPECT_FALSE(barWindow->isPresentationHidden());
+
+    manager.onPointerMotion(at(time += 20), base::PointF(500, 400));
+    test::runFor(std::chrono::milliseconds(wm::DockLayoutManager::kAutoHideDelayMs + 20));
+    EXPECT_EQ(wm::DockAutoHideState::Hidden, layout.autoHideState(barWindow));
+
+    window->restore();
+    EXPECT_EQ(wm::WorkspaceState::Default, layout.workspaceStateFor(kOutput));
+    EXPECT_EQ(base::Rect(0, 32, 1440, 928), manager.workAreaFor(nullptr));
+    EXPECT_EQ(wm::DockVisibilityState::Visible, layout.visibilityState(barWindow));
+    EXPECT_EQ(wm::DockAutoHideState::Shown, layout.autoHideState(barWindow));
+}
+
 TEST(MenuPopupTest, LabelsLoseTheirMnemonics)
 {
     EXPECT_EQ("File", compositor::plainMenuLabel("_File"));

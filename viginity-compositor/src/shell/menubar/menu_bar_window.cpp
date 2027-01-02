@@ -260,7 +260,7 @@ void MenuBarWindow::updateGeometry()
         return;
     m_window->setOutput(output->name);
     m_window->setGeometry(base::Rect(output->bounds.x(), output->bounds.y(), output->bounds.width(), kHeight));
-    m_window->setExclusiveZone(wm::ScreenEdge::Top, kHeight);
+    m_window->setExclusiveZone(wm::ScreenEdge::Top, kHeight, true);
     updateStatusItemLimits();
     updatePlateBlur();
 }
