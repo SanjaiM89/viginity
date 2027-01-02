@@ -30,7 +30,7 @@ Everything lives in one repository: the desktop, the apps, the themes, the Debia
 | `qt-plugins` | Qt platform theme: dark mode, system fonts and icons, file chooser |
 | `settings` | System Settings |
 | `filemanager` | the file manager |
-| `terminal`, `text-editor`, `video-player`, `preview`, `clock`, `calendar`, `calculator`, `disk-utility`, `system-monitor`, `screenshot`, `spotlight` | desktop apps |
+| `terminal`, `text-editor`, `video-player`, `preview`, `clock`, `calendar`, `calculator`, `disk-utility`, `system-monitor`, `screenshot`, `viginity-spotlight` | desktop apps |
 | `icons`, `looks`, `wallpapers`, `plymouth-theme` | themes, icons and other artwork |
 | `packaging` | Debian packaging for every project (`debian/`), the APT repository publisher and the `live-build` configuration of the live ISO (`iso/`) |
 
